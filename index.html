@@ -2,684 +2,562 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oktay Yıldırım — Yönetmen</title>
-<meta name="description" content="Oktay Yıldırım — Radyo, Televizyon ve Sinema. Kısa film portfolyosu.">
+<meta name="description" content="Yönetmen Oktay Yıldırım: kısa film, animasyon ve radyo tiyatrosu portfolyosu. Erciyes Üniversitesi Radyo, Televizyon ve Sinema.">
+<link rel="canonical" href="https://oktayldrm.github.io/oktay-portfolio/">
 
 <!-- Link önizlemesi (WhatsApp, Instagram, iMessage, LinkedIn vb.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oktay Yıldırım">
-<meta property="og:title" content="Oktay Yıldırım — Yönetmen | Director">
-<meta property="og:description" content="Kısa film portfolyosu. Short film portfolio — Radyo, Televizyon ve Sinema.">
+<meta property="og:title" content="Oktay Yıldırım — Yönetmen">
+<meta property="og:description" content="Yönetmen Oktay Yıldırım: kısa film, animasyon ve radyo tiyatrosu portfolyosu. Erciyes Üniversitesi Radyo, Televizyon ve Sinema.">
 <meta property="og:url" content="https://oktayldrm.github.io/oktay-portfolio/">
-<meta property="og:image" content="https://oktayldrm.github.io/oktay-portfolio/images/oktay-foto.jpeg">
+<meta property="og:image" content="https://oktayldrm.github.io/oktay-portfolio/images/od-still.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Oktay Yıldırım — Yönetmen | Director">
-<meta name="twitter:description" content="Kısa film portfolyosu. Short film portfolio.">
-<meta name="twitter:image" content="https://oktayldrm.github.io/oktay-portfolio/images/oktay-foto.jpeg">
 
-<!-- Favicon (sekmedeki küçük ikon) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312130F'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%23C97A3D' font-family='Georgia,serif' font-style='italic'%3EO%3C/text%3E%3C/svg%3E">
+<!-- Sekmedeki küçük ikon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d0c'/%3E%3Ctext x='32' y='48' font-size='46' font-weight='700' text-anchor='middle' fill='%23f5c23e' font-family='Arial,sans-serif'%3EO%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg: #12130F;
-    --bg-card: #1C1D18;
-    --bg-card-2: #202117;
-    --steel: #5C82A6;
-    --steel-dim: #3E5A72;
-    --amber: #C97A3D;
-    --amber-bright: #E0964F;
-    --ink: #EDE6D8;
-    --ink-dim: #9A9284;
-    --ink-faint: #625C50;
-    --rule: #33342B;
-  }
-
-  * { box-sizing: border-box; }
-
-  body{
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
-  }
-
-  /* film grain overlay */
-  body::before{
-    content:"";
-    position: fixed; inset:0;
-    pointer-events:none;
-    z-index: 500;
-    opacity: 0.045;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  }
-
-  a{ color: inherit; }
-
-  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 32px; }
-
-  /* NAV */
-  nav{
-    position: sticky; top:0; z-index: 100;
-    background: rgba(18,19,15,0.88);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--rule);
-  }
-  nav .wrap{
-    display:flex; align-items:center; justify-content:space-between;
-    height: 64px;
-  }
-  .wordmark{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 13px; letter-spacing: 0.12em;
-    color: var(--ink);
-    text-decoration:none;
-    text-transform: uppercase;
-  }
-  .navlinks{ display:flex; align-items:center; gap: 28px; font-size: 13px; }
-  .navlinks a{
-    text-decoration:none; color: var(--ink-dim);
-    letter-spacing: 0.04em;
-    transition: color 0.2s;
-  }
-  .navlinks a:hover{ color: var(--amber-bright); }
-
-  /* TR / EN toggle */
-  .lang-toggle{
-    background: none;
-    border: 1px solid var(--rule);
-    border-radius: 20px;
-    padding: 4px 10px;
-    cursor: pointer;
-    font-family:'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-    transition: border-color 0.2s;
-  }
-  .lang-toggle:hover{ border-color: var(--amber); }
-  .lang-toggle span.active{ color: var(--amber-bright); }
-
-  /* HERO */
-  header.hero{
-    padding: 120px 0 90px;
-    position: relative;
-  }
-  header.hero .wrap{ position: relative; }
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    color: var(--amber);
-    text-transform: uppercase;
-    margin: 0 0 22px;
-  }
-  h1.name{
-    font-family: 'Cormorant', serif;
-    font-weight: 500;
-    font-size: clamp(52px, 9vw, 96px);
-    line-height: 0.98;
-    margin: 0 0 20px;
-    color: var(--ink);
-  }
-  .role{
-    font-family: 'Cormorant', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(20px, 2.6vw, 28px);
-    color: var(--steel);
-    margin: 0 0 36px;
-  }
-  .pitch{
-    max-width: 560px;
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--ink-dim);
-  }
-  .pitch + .pitch{ margin-top: 16px; }
-
-  .hero-portrait{
-    position: absolute;
-    top: 0; right: 0;
-    width: 340px;
-    height: 100%;
-    pointer-events: none;
-    mask-image: linear-gradient(to right, transparent, black 35%);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 35%);
-  }
-  .hero-portrait img{
-    width: 100%; height: 100%;
-    object-fit: cover;
-    filter: grayscale(70%) contrast(1.05) brightness(0.85);
-  }
-
-  /* FILM STRIP DIVIDER */
-  .filmstrip{
-    height: 26px;
-    display:flex; align-items:center;
-    background: linear-gradient(180deg, #17180F 0%, #1A1B12 100%);
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    overflow:hidden;
-  }
-  .filmstrip .holes{
-    display:flex; width:100%; justify-content:space-between;
-    padding: 0 6px;
-  }
-  .filmstrip .holes span{
-    width:10px; height:14px;
-    background: var(--bg);
-    border-radius: 2px;
-    box-shadow: 0 0 0 1px var(--rule);
-    flex-shrink:0;
-  }
-
-  /* PROGRAM SECTION */
-  section.program{ padding: 90px 0 40px; }
-  .section-head{
-    display:flex; align-items:baseline; justify-content:space-between;
-    margin-bottom: 56px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  h2.section-title{
-    font-family:'Cormorant', serif;
-    font-weight:500;
-    font-size: clamp(30px, 4vw, 42px);
-    margin:0;
-  }
-  .section-note{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-faint);
-    letter-spacing: 0.05em;
-  }
-
-  .reel{
-    display:grid;
-    grid-template-columns: 64px 260px 1fr;
-    gap: 32px;
-    align-items: start;
-    padding: 44px 0;
-    border-top: 1px solid var(--rule);
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reel.visible{ opacity: 1; transform: translateY(0); }
-  .reel:last-child{ border-bottom: 1px solid var(--rule); }
-
-  .reel-no{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--amber);
-    padding-top: 6px;
-    letter-spacing: 0.05em;
-  }
-
-  .reel-media{ position: relative; }
-  .poster-frame{
-    width: 100%;
-    aspect-ratio: 3/4;
-    border-radius: 3px;
-    overflow: hidden;
-    background: var(--bg-card);
-    border: 1px solid var(--rule);
-    position: relative;
-  }
-  .poster-frame img{
-    width:100%; height:100%; object-fit: cover;
-    display:block;
-    filter: grayscale(45%) contrast(1.04);
-    transition: filter 0.5s ease, transform 0.6s ease;
-  }
-  .reel:hover .poster-frame img{
-    filter: grayscale(0%) contrast(1.06);
-    transform: scale(1.02);
-  }
-  .poster-frame.placeholder{
-    display:flex; align-items:center; justify-content:center;
-    padding: 18px;
-    text-align:center;
-  }
-  .poster-frame.placeholder .ph-title{
-    font-family:'Cormorant', serif;
-    font-style: italic;
-    font-size: 22px;
-    line-height: 1.25;
-    color: var(--ink-faint);
-  }
-  .bts-thumb{
-    display:flex; align-items:center; gap:8px;
-    margin-top: 10px;
-  }
-  .bts-thumb img{
-    width: 46px; height: 46px; object-fit: cover;
-    border-radius: 2px;
-    filter: grayscale(60%);
-    border: 1px solid var(--rule);
-  }
-  .bts-thumb span{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    color: var(--ink-faint);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .reel-info h3{
-    font-family:'Cormorant', serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 34px;
-    letter-spacing: 0.01em;
-    margin: 0 0 12px;
-  }
-  .reel-info .logline{
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--ink-dim);
-    margin: 0 0 18px;
-    max-width: 480px;
-  }
-  .badge{
-    display:inline-flex; align-items:center;
-    gap: 6px;
-    font-family:'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.03em;
-    color: var(--steel);
-    border: 1px solid var(--steel-dim);
-    padding: 5px 10px;
-    border-radius: 20px;
-    margin-bottom: 20px;
-  }
-  .badge.muted{ color: var(--ink-faint); border-color: var(--rule); }
-  .badge::before{ content:"●"; font-size: 8px; }
-
-  .watch{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size: 13px; font-weight: 600;
-    text-decoration:none;
-    color: var(--ink);
-    border-bottom: 1px solid var(--amber);
-    padding-bottom: 3px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .watch:hover{ color: var(--amber-bright); border-color: var(--amber-bright); }
-  .watch svg{ width:12px; height:12px; }
-
-  /* CONTACT */
-  footer{
-    padding: 80px 0 60px;
-  }
-  .contact-grid{
-    display:grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 40px;
-    align-items: end;
-  }
-  footer h2{
-    font-family:'Cormorant', serif;
-    font-weight: 500;
-    font-size: clamp(30px, 4vw, 44px);
-    margin: 0 0 18px;
-    max-width: 460px;
-  }
-  .contact-list{ list-style:none; padding:0; margin:0; }
-  .contact-list li{
-    padding: 14px 0;
-    border-top: 1px solid var(--rule);
-    display:flex; justify-content:space-between;
-    font-size: 14px;
-  }
-  .contact-list li:last-child{ border-bottom: 1px solid var(--rule); }
-  .contact-list .label{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .contact-list a{ text-decoration:none; color: var(--ink); }
-  .contact-list a:hover{ color: var(--amber-bright); }
-
-  .foot-note{
-    margin-top: 60px;
-    font-family:'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-faint);
-    letter-spacing: 0.03em;
-  }
-
-  @media (max-width: 900px){
-    .hero-portrait{ display: none; }
-  }
-
-  @media (max-width: 760px){
-    .wrap{ padding: 0 20px; }
-    header.hero{ padding: 90px 0 60px; }
-    .reel{
-      grid-template-columns: 1fr;
-      gap: 18px;
-      padding: 36px 0;
-    }
-    .reel-no{ padding-top:0; }
-    .poster-frame{ max-width: 220px; }
-    .contact-grid{ grid-template-columns: 1fr; }
-    .navlinks{ gap: 14px; }
-    .navlinks a{ font-size: 12px; }
-  }
-  header.hero{ overflow: hidden; }
-.hero-video{
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  filter: grayscale(60%) brightness(0.55);
-  z-index: 0;
+/* Oktay Yıldırım portfolyo
+   Ana renkleri buradan değiştirebilirsin. */
+:root {
+  --zemin: #0d0d0c;
+  --kart: #191917;
+  --yazi: #f2f1ee;
+  --yazi-2: #d3d2cc;
+  --yazi-3: #b3b2ab;
+  --cizgi: #3a3a36;
+  --sari: #f5c23e;
+  --baslik: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --metin: 'Barlow', Arial, sans-serif;
 }
-.hero-overlay{
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(18,19,15,0.35) 0%, var(--bg) 100%);
-  z-index: 1;
-}
-header.hero .wrap{ z-index: 2; }
 
-@media (prefers-reduced-motion: reduce){
-  .hero-video{ display: none; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--yazi);
+  font: 400 18px/1.55 var(--metin);
 }
+h1, h2, h3, p, dl, dd { margin: 0; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 6px; }
+a:hover { color: var(--sari); }
+:focus-visible { outline: 2px solid var(--sari); outline-offset: 4px; }
+[id] { scroll-margin-top: 24px; }
+
+.kap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+.bolum { padding-top: clamp(72px, 9vw, 120px); }
+h2 { font: 600 44px/1 var(--baslik); }
+.link { display: inline-block; font-weight: 600; padding: 10px 0; }
+.dugme-link { background: none; border: 0; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.dugme-link:hover { color: var(--sari); }
+.linkler { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+/* Üst menü */
+.ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 24px; padding-top: 14px; padding-bottom: 14px; }
+.ust a { text-decoration: none; padding: 10px 0; }
+.ust .isim { font-weight: 600; }
+.ust nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 28px); font-size: 17px; }
+.dil { background: none; border: 0; padding: 10px 0; color: var(--yazi-3); font: inherit; cursor: pointer; min-width: 28px; }
+.dil:hover { color: var(--sari); }
+
+/* Giriş videosu */
+.giris { position: relative; overflow: hidden; height: clamp(300px, 46vw, 780px); }
+/* %120: videonun altındaki gömülü altyazılar görünmesin diye */
+.giris video { width: 100%; height: 120%; object-fit: cover; object-position: 50% 15%; }
+.giris::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, #0d0d0c 0%, rgba(13,13,12,.92) 8%, rgba(13,13,12,.72) 18%, rgba(13,13,12,.42) 31%, rgba(13,13,12,.16) 45%, rgba(13,13,12,0) 60%);
+}
+.durdur { position: absolute; z-index: 1; top: 16px; right: clamp(12px, 3vw, 40px); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(13,13,12,.7); border: 0; border-radius: 4px; cursor: pointer; }
+.kunye-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: 12px; }
+.kunye-ust > div:first-child { flex: 1 1 480px; min-width: 0; }
+.ad { font: 700 clamp(60px, 9.4vw, 124px)/.92 var(--baslik); letter-spacing: -.01em; }
+.tanim { margin-top: 18px; font-size: 21px; max-width: 560px; color: var(--yazi-2); }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 14px; }
+.dugme { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border: 1px solid #6d6c66; border-radius: 4px; background: none; color: var(--yazi); font: 600 18px/1.55 var(--metin); text-decoration: none; cursor: pointer; }
+.dugme:hover { border-color: var(--sari); }
+.dugme.dolu { background: var(--sari); border-color: var(--sari); color: var(--zemin); }
+.dugme.dolu:hover { background: #ffd35f; }
+
+/* İşler */
+.isler-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 28px; }
+.kucuk { font-size: 16px; color: var(--yazi-3); }
+.buyuk { display: flex; flex-wrap: wrap; background: var(--kart); }
+.buyuk.ters { flex-wrap: wrap-reverse; margin-top: 56px; }
+.buyuk .gorsel { flex: 999 1 560px; min-width: 0; }
+.buyuk .gorsel img { width: 100%; height: 100%; min-height: 220px; max-height: 460px; aspect-ratio: 16 / 9; object-fit: cover; }
+.buyuk .yazi { flex: 1 1 320px; min-width: 0; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.buyuk h3 { font: 700 60px/.95 var(--baslik); }
+.aciklama { color: var(--yazi-2); }
+.odul { color: var(--sari); font-weight: 600; }
+.odul span { color: var(--yazi-2); font-weight: 400; }
+.secki { font-weight: 500; }
+.izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px 32px; margin-top: 56px; }
+.is { display: flex; flex-direction: column; gap: 10px; }
+.is img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.is h3 { margin-top: 10px; font: 600 36px/1.05 var(--baslik); }
+
+/* Hakkında */
+.hakkinda { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
+.hakkinda > img { flex: 1 1 300px; min-width: 0; max-width: 440px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
+.hakkinda > div { flex: 2 1 420px; min-width: 0; }
+.hakkinda p { margin-top: 20px; font-size: 20px; max-width: 620px; }
+.hakkinda h3, .detay h2.alt { font: 600 20px/1.4 var(--metin); margin: 36px 0 8px; }
+.liste { max-width: 640px; border-bottom: 1px solid var(--cizgi); }
+.liste > div { padding: 14px 0; border-top: 1px solid var(--cizgi); }
+.liste dt { font-weight: 600; }
+.liste dd { color: var(--yazi-2); }
+
+/* İletişim */
+.iletisim { margin-top: clamp(72px, 9vw, 120px); background: var(--sari); color: var(--zemin); }
+.iletisim .kap { padding-top: clamp(48px, 6vw, 80px); padding-bottom: 36px; }
+.iletisim h2 { max-width: 900px; font: 700 clamp(36px, 4.8vw, 60px)/1.04 var(--baslik); text-wrap: balance; }
+.iletisim a:hover { color: var(--zemin); text-decoration-thickness: 3px; }
+.iletisim :focus-visible { outline-color: var(--zemin); }
+.eposta { display: inline-block; margin-top: 24px; font-size: clamp(19px, 2.4vw, 28px); font-weight: 600; overflow-wrap: anywhere; }
+.alt-satir { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; font-size: 17px; }
+.alt-satir > * { padding: 10px 0; }
+
+/* Showreel penceresi */
+dialog { width: min(1100px, 94vw); max-width: none; padding: 0; border: 0; background: #000; color: var(--yazi); }
+dialog::backdrop { background: rgba(0,0,0,.86); }
+dialog video { width: 100%; max-height: 80vh; }
+dialog form { display: flex; justify-content: flex-end; background: var(--zemin); }
+dialog form button { padding: 12px 20px; background: none; border: 0; color: inherit; font: 600 17px/1.4 var(--metin); cursor: pointer; }
+
+/* Proje sayfaları */
+.oynatici { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; }
+.oynatici img, .oynatici iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.oynatici .dugme { position: absolute; left: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); }
+.detay { display: flex; flex-wrap: wrap; gap: 48px 72px; margin-top: 48px; }
+.detay > div { flex: 3 1 460px; min-width: 0; }
+.detay > aside { flex: 1 1 280px; min-width: 0; }
+.detay h2.baslik { font: 700 clamp(56px, 9vw, 116px)/.92 var(--baslik); }
+.detay .ozet { margin-top: 20px; font-size: 22px; line-height: 1.45; max-width: 600px; }
+.detay h2.alt { margin: 44px 0 10px; }
+.detay aside h2.alt { margin: 0 0 12px; }
+.detay p + p { margin-top: 14px; }
+.kunye { border-bottom: 1px solid var(--cizgi); }
+.kunye > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.kunye dt { color: var(--yazi-3); }
+.kunye dd { text-align: right; }
+.kareler { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; margin-top: 20px; }
+.kareler figure { margin: 0; flex: 1 1 260px; min-width: 0; max-width: 480px; }
+.kareler img { width: 100%; height: auto; }
+.kareler figcaption { margin-top: 8px; font-size: 16px; color: var(--yazi-3); }
+.son { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 32px; margin: 72px 0 60px; padding-top: 28px; border-top: 1px solid var(--cizgi); }
+.son p { font: 600 34px/1.1 var(--baslik); }
+.son a { overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .buyuk .yazi { padding: 28px 22px; }
+  .buyuk h3 { font-size: 50px; }
+  .oynatici .dugme { padding: 8px 14px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Proje pencereleri */
+.proje { max-height: 94vh; overflow-y: auto; background: var(--zemin); }
+.proje form { position: sticky; top: 0; z-index: 2; }
+.proje .ic { padding: 0 clamp(20px, 4vw, 40px) 48px; }
+body:has(dialog[open]) { overflow: hidden; }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="wordmark" href="#top">Oktay Yıldırım</a>
-    <div class="navlinks">
-      <a href="#program" data-i18n="nav_program">Gösterim Programı</a>
-      <a href="#iletisim" data-i18n="nav_contact">İletişim</a>
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="Dil / Language">
-        <span data-l="tr">TR</span> / <span data-l="en">EN</span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-  <source src="showreel.mp4" type="video/mp4">
-</video>
-<div class="hero-overlay"></div>
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="eyebrow">Yönetmen — Radyo, Televizyon ve Sinema</p>
-    <h1 class="name">Oktay<br>Yıldırım</h1>
-    <p class="role">---------------</p>
-    <p class="pitch" data-i18n="pitch1">Erciyes Üniversitesi Radyo, Televizyon ve Sinema bölümünde okuyorum. Projelerimde zamanın, hafızanın ve günümüz iletişiminin kırıldığı anları anlatmayı seviyorum. Yönettiğim projeler çeşitli ulusal ve uluslararası yarışma ve festivallerde yer aldı.</p>
-    <p class="pitch" data-i18n="pitch2">Set ve masa başı deneyimimi televizyon ve dijital yapım ortamlarında edindim: TRT İç Yapımlar’da güncel programların çekim sürecinde, TRT Tabii’de senaryo değerlendirme ve dramaturji çalışmalarında görev aldım.</p>
-    <div class="hero-portrait">
-      <img src="images/oktay-foto.jpeg" alt="Oktay Yıldırım">
-    </div>
-  </div>
+<header class="kap ust" id="top">
+  <a class="isim" href="#top">Oktay Yıldırım</a>
+  <nav>
+    <a href="#isler" data-en="Work">İşler</a>
+    <a href="#hakkinda" data-en="About">Hakkında</a>
+    <a href="#iletisim" data-en="Contact">İletişim</a>
+    <button class="dil" id="dil" type="button">EN</button>
+  </nav>
 </header>
 
-<div class="filmstrip">
-  <div class="holes"></div>
-</div>
+<main>
 
-<section class="program" id="program">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="section-title" data-i18n="sec_program">Gösterim Programı</h2>
-      <p class="section-note" data-i18n="sec_note">6 Proje — 2024–2026</p>
+<!-- GİRİŞ -->
+<section>
+  <div class="giris">
+    <video id="giris-video" src="showreel.mp4" poster="images/od-still.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+    <button class="durdur" id="durdur" type="button" aria-label="Arka plan videosunu durdur / oynat"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 2H6V14H3ZM10 2H13V14H10Z" fill="#f2f1ee"/></svg></button>
+  </div>
+  <div class="kap kunye-ust">
+    <div>
+      <h1 class="ad">Oktay Yıldırım</h1>
+      <p class="tanim" data-en="Director. Available for short films, commercials and assistant director work.">Yönetmen. Kısa film ve reklam çekimleri ile reji asistanlığı için yeni projelere açığım.</p>
     </div>
-
-    <!-- REEL 01 — ÖD -->
-    <article class="reel">
-      <div class="reel-no">1</div>
-      <div class="reel-media">
-        <div class="poster-frame">
-          <img src="images/od-poster.jpg" alt="ÖD film afişi">
-        </div>
-        <div class="bts-thumb">
-          <img src="images/od-still.jpg" alt="ÖD filminden kare">
-          <span data-i18n="bts_still">Sahneden</span>
-        </div>
-      </div>
-      <div class="reel-info">
-        <h3>ÖD</h3>
-        <p class="logline" data-i18n="od_logline">Zamana hapsolmuş bir adam üzerinden, modern ilişkilerdeki iletişim kopukluğunu işleyen bir kısa metraj.</p>
-        <span class="badge" data-i18n="od_b1">🏆International Inter University Short Film Festival — Resmi Seçki</span><br>
-        <span class="badge" data-i18n="od_b2">🏆3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması — Finalist</span><br>
-        <a class="watch" href="https://drive.google.com/file/d/1dwONJVElNNEQAlZmCQgyB2z1TgfFk35X/view?usp=drive_link" target="_blank" rel="noopener">
-          <span data-i18n="watch">İzle</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-        </a>
-      </div>
-    </article>
-
-    <!-- REEL 02 — The Second Bite -->
-    <article class="reel">
-      <div class="reel-no">2</div>
-      <div class="reel-media">
-        <div class="poster-frame">
-          <img src="images/second-bite-bts.jpg" alt="The Second Bite kamera arkası">
-        </div>
-        <div class="bts-thumb">
-          <img src="images/second-bite-poster.jpg" alt="The Second Bite film afişi">
-          <span data-i18n="bts_behind">Kamera Arkası</span>
-        </div>
-      </div>
-      <div class="reel-info">
-        <h3>The Second Bite</h3>
-        <p class="logline" data-i18n="sb_logline">Akıllı telefonun yasak meyveye dönüştüğü, sosyal medyanın güzellik algısını eleştiren kara kalem stop-motion animasyon.</p>
-        <span class="badge" data-i18n="sb_b1">🏆Balkan Film Food Festival — Resmi Seçki</span><br>
-        <a class="watch" href="https://youtu.be/9LdnLrn6IQU" target="_blank" rel="noopener">
-          <span data-i18n="watch">İzle</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-        </a>
-      </div>
-    </article>
-
-    <!-- REEL 03 — Perküsyon -->
-    <article class="reel">
-      <div class="reel-no">3</div>
-      <div class="reel-media">
-        <div class="poster-frame">
-          <img src="images/perkusyon-poster.jpg" alt="Perküsyon film afişi">
-        </div>
-        <div class="bts-thumb">
-          <img src="images/perkusyon-still.jpg" alt="Perküsyon filminden kare">
-          <span data-i18n="bts_still">Sahneden</span>
-        </div>
-      </div>
-      <div class="reel-info">
-        <h3>Perküsyon</h3>
-        <p class="logline" data-i18n="pk_logline">Bir sokak sanatçısının rüyasını işleyen ultra-short bir film.</p>
-        <span class="badge" data-i18n="pk_b1">🏆Altın Baklava Film Akademisi Uluslararası Öğrenci Yarışması — Birincilik Ödülü</span><br>
-        <span class="badge" data-i18n="pk_b2">🏆2026 ESMoA Video Art + Film Festival: FREEDOM — Resmi Seçki</span><br>
-        <a class="watch" href="https://youtu.be/UcY90ZW2dgE?si=FOzkCDWEH_UmnyBs" target="_blank" rel="noopener">
-          <span data-i18n="watch">İzle</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-        </a>
-      </div>
-    </article>
-
-    <!-- REEL 04 — Bu Çocuk Neden Böyle Oldu? -->
-    <article class="reel">
-      <div class="reel-no">4</div>
-      <div class="reel-media">
-        <div class="poster-frame">
-          <img src="images/baris-manco.png" alt="Video İçinden Görsel">
-          <div class="ph-title">Bu Çocuk<br>Neden<br>Böyle Oldu?</div>
-        </div>
-      </div>
-      <div class="reel-info">
-        <h3>Bu Çocuk Neden Böyle Oldu?</h3>
-        <p class="logline" data-i18n="bc_logline">Eski bir TV programı (Adam Olacak Çocuk) esas alınarak yapılmış, günümüz toplumuna dair bir eleştiri.</p>
-        <span class="badge" data-i18n="bc_b1">🏆TRT GİY — İkincilik Ödülü</span><br>
-        <a class="watch" href="https://youtu.be/7P_rdNcnk50?si=8_F4kohzy2B2d1A7" target="_blank" rel="noopener">
-          <span data-i18n="watch">İzle</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-        </a>
-      </div>
-    </article>
-
-    <!-- REEL 05 — NEWO Alfa Kötülük -->
-    <article class="reel">
-      <div class="reel-no">5</div>
-      <div class="reel-media">
-        <div class="poster-frame">
-          <img src="images/alfa-kotuluk-22.png" alt="Örnek Afiş">
-          <div class="ph-title">NEWO Alfa<br>Kötülük</div>
-        </div>
-      </div>
-      <div class="reel-info">
-        <h3>NEWO Alfa Kötülük</h3>
-        <p class="logline" data-i18n="nk_logline">Dede ve torun arasında geçen, modern dünya düzenine atıfta bulunan bir radyo tiyatrosu.</p>
-        <span class="badge" data-i18n="nk_b1">🏆TRT GİY — Özel Ödül</span><br>
-        <a class="watch" href="https://youtu.be/uNdYZLeVZ08" target="_blank" rel="noopener">
-          <span data-i18n="watch">İzle</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-        </a>
-      </div>
-    </article>
-
-    <!-- REEL 06 — G'ÖZYAŞI -->
-    <article class="reel">
-      <div class="reel-no">6</div>
-      <div class="reel-media">
-        <div class="poster-frame">
-          <img src="images/gozyasi.png" alt="Örnek Afiş">
-          <div class="ph-title">G'ÖZYAŞI</div>
-        </div>
-      </div>
-      <div class="reel-info">
-        <h3>G'ÖZYAŞI</h3>
-        <p class="logline" data-i18n="gz_logline">"Ağlamak" eylemine eğlenceli bir bakış açısı.</p>
-        <span class="badge" data-i18n="gz_b1">Bağımsız Proje</span><br>
-        <a class="watch" href="https://youtu.be/Z3plawh_Ksc" target="_blank" rel="noopener">
-          <span data-i18n="watch">İzle</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-        </a>
-      </div>
-    </article>
-
+    <div class="dugmeler">
+      <a class="dugme dolu" id="showreel-ac" href="showreel.mp4"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch showreel">Showreel izle</span></a>
+      <a class="dugme" href="#iletisim" data-en="Get in touch">İletişime geç</a>
+    </div>
   </div>
 </section>
 
-<div class="filmstrip">
-  <div class="holes"></div>
-</div>
+<!-- İŞLER -->
+<section class="kap bolum" id="isler">
+  <div class="isler-ust">
+    <h2 data-en="Work">İşler</h2>
+    <p class="kucuk" data-en="6 projects, 2024–2026">6 proje, 2024–2026</p>
+  </div>
 
-<footer id="iletisim">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div>
-        <h2 data-i18n="ft_h2">Yeni projeler, set iş birlikleri ve sinema üzerine konuşmak için.</h2>
+  <!-- Perküsyon -->
+  <article class="buyuk">
+    <div class="gorsel"><img src="images/perkusyon-still.jpg" width="768" height="432" alt="Perküsyon filminden kare: kaldırımda oturan sokak sanatçısı"></div>
+    <div class="yazi">
+      <p class="odul"><b style="font-weight: 600" data-en="First Prize">Birincilik Ödülü</b><br><span data-en="Golden Baklava Film Academy International Student Film Festival">Altın Baklava Film Akademisi Uluslararası Öğrenci Yarışması</span></p>
+      <h3>Perküsyon</h3>
+      <p class="aciklama" data-en="An ultra-short film about a street performer&#x27;s dream.">Bir sokak sanatçısının rüyasını işleyen ultra kısa film.</p>
+      <p class="kucuk" data-en="Official Selection, 2026 ESMoA Video Art + Film Festival: FREEDOM">Resmi seçki, 2026 ESMoA Video Art + Film Festival: FREEDOM</p>
+      <p class="kucuk" data-en="Director, 2025">Yönetmen, 2025</p>
+      <div class="linkler">
+        <button class="link dugme-link" type="button" data-proje="proje-perkusyon" data-en="View project">Projeyi incele</button>
+        <a class="link" href="https://youtu.be/UcY90ZW2dgE" target="_blank" rel="noopener" data-en="Watch">İzle</a>
       </div>
-      <ul class="contact-list">
-        <li><span class="label" data-i18n="lbl_email">E-posta</span><a href="mailto:oktayildirim.film@gmail.com">🔗 oktayildirim.film@gmail.com</a></li>
-        <li><span class="label" data-i18n="lbl_phone">Telefon</span><a href="tel:-">-</a></li>
-        <li><span class="label" data-i18n="lbl_location">Konum</span><span>Kayseri — İstanbul</span></li>
-        <li><span class="label">Instagram</span><a href="https://www.instagram.com/oktayldrm__/" target="_blank" rel="noopener">🔗 oktayldrm__</a></li>
-        <li><span class="label">CV</span><a href="Oktay-Yildirim-CV.pdf" target="_blank" rel="noopener">🔗 PDF</a></li>
-      </ul>
     </div>
-    <p class="foot-note">© 2026 OKTAY YILDIRIM</p>
+  </article>
+
+  <div class="izgara">
+      <article class="is">
+        <img src="images/baris-manco.png" width="988" height="758" loading="lazy" alt="Bu Çocuk Neden Böyle Oldu? videosundan kare: stüdyoda uzun saçlı, bıyıklı sunucu" style="object-position: 50% 15%">
+        <h3>Bu Çocuk Neden Böyle Oldu?</h3>
+        <p class="odul" data-en="TRT GİY Second Prize">TRT GİY İkincilik Ödülü</p>
+        <p class="aciklama" data-en="A critique of today&#x27;s society, built on an old TV program (Adam Olacak Çocuk).">Eski bir TV programı (Adam Olacak Çocuk) esas alınarak yapılmış, günümüz toplumuna dair bir eleştiri.</p>
+        <p class="kucuk" data-en="Social media content">Sosyal medya içeriği</p>
+        <div class="linkler">
+          <a class="link" href="https://youtu.be/7P_rdNcnk50" target="_blank" rel="noopener" data-en="Watch">İzle</a>
+        </div>
+      </article>
+      <article class="is">
+        <img src="images/alfa-kotuluk.png" width="1200" height="675" loading="lazy" alt="Alfa Kötülük afişi: karanlıkta, masa üstünde bir mikrofon">
+        <h3>NEWO Alfa Kötülük</h3>
+        <p class="odul" data-en="TRT GİY Special Award">TRT GİY Özel Ödül</p>
+        <p class="aciklama" data-en="A radio play between a grandfather and his grandchild, alluding to the modern world order.">Dede ve torun arasında geçen, modern dünya düzenine atıfta bulunan bir radyo tiyatrosu.</p>
+        <p class="kucuk" data-en="Radio play">Radyo tiyatrosu</p>
+        <div class="linkler">
+          <a class="link" href="https://youtu.be/uNdYZLeVZ08" target="_blank" rel="noopener" data-en="Listen">Dinle</a>
+        </div>
+      </article>
+      <article class="is">
+        <img src="images/od-still.jpg" width="800" height="450" loading="lazy" alt="ÖD filminden kare: gece, dükkân önünde telefonla konuşan bir adam">
+        <h3>ÖD</h3>
+        <p class="secki" data-en="Finalist, 3rd International Human, Culture and Society Short Film Competition">Finalist, 3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması</p>
+        <p class="secki" data-en="Official Selection, International Inter University Short Film Festival">Resmi seçki, International Inter University Short Film Festival</p>
+        <p class="aciklama" data-en="A short film about a man trapped in time, exploring the breakdown of communication in modern relationships.">Zamana hapsolmuş bir adam üzerinden, modern ilişkilerdeki iletişim kopukluğunu işleyen bir kısa metraj.</p>
+        <p class="kucuk" data-en="Director, 2026">Yönetmen, 2026</p>
+        <div class="linkler">
+          <button class="link dugme-link" type="button" data-proje="proje-od" data-en="View project">Projeyi incele</button>
+          <a class="link" href="https://drive.google.com/file/d/1dwONJVElNNEQAlZmCQgyB2z1TgfFk35X/view" target="_blank" rel="noopener" data-en="Watch">İzle</a>
+        </div>
+      </article>
+      <article class="is">
+        <img src="images/second-bite-laurel.jpg" width="683" height="384" loading="lazy" alt="The Second Bite animasyonundan kare: kâğıt üzerinde kara kalem ağaç çizimi">
+        <h3>The Second Bite</h3>
+        <p class="secki" data-en="Official Selection, Balkan Film Food Festival">Resmi seçki, Balkan Film Food Festival</p>
+        <p class="aciklama" data-en="A stop-motion animation in which the smartphone becomes the forbidden fruit, criticizing social media&#x27;s beauty standards.">Akıllı telefonun yasak meyveye dönüştüğü, sosyal medyanın güzellik algısını eleştiren kara kalem stop-motion animasyon.</p>
+        <p class="kucuk" data-en="Director, 2025">Yönetmen, 2025</p>
+        <div class="linkler">
+          <button class="link dugme-link" type="button" data-proje="proje-the-second-bite" data-en="View project">Projeyi incele</button>
+          <a class="link" href="https://youtu.be/9LdnLrn6IQU" target="_blank" rel="noopener" data-en="Watch">İzle</a>
+        </div>
+      </article>
+  </div>
+
+  <!-- G'ÖZYAŞI -->
+  <article class="buyuk ters">
+    <div class="yazi">
+      <h3>G'ÖZYAŞI</h3>
+      <p class="aciklama" data-en="A playful look at the act of crying.">"Ağlamak" eylemine eğlenceli bir bakış açısı.</p>
+      <p class="kucuk" data-en="Independent project">Bağımsız proje</p>
+      <div class="linkler"><a class="link" href="https://youtu.be/Z3plawh_Ksc" target="_blank" rel="noopener" data-en="Watch">İzle</a></div>
+    </div>
+    <div class="gorsel"><img src="images/gozyasi.png" width="1200" height="675" loading="lazy" alt="G'ÖZYAŞI videosundan kare: işlemeli cam şişe"></div>
+  </article>
+</section>
+
+<!-- HAKKINDA -->
+<section class="kap bolum hakkinda" id="hakkinda">
+  <img src="images/oktay-foto.jpeg" width="900" height="1351" loading="lazy" alt="Oktay Yıldırım">
+  <div>
+    <h2 data-en="About">Hakkında</h2>
+    <p data-en="I study Radio, Television and Cinema at Erciyes University. In my projects, I like to tell stories about the moments where time, memory and contemporary communication break down. The projects I have directed have taken part in various national and international competitions and festivals.">Erciyes Üniversitesi Radyo, Televizyon ve Sinema bölümünde okuyorum. Projelerimde zamanın, hafızanın ve günümüz iletişiminin kırıldığı anları anlatmayı seviyorum. Yönettiğim projeler çeşitli ulusal ve uluslararası yarışma ve festivallerde yer aldı.</p>
+
+    <h3 data-en="Experience">Deneyim</h3>
+    <dl class="liste">
+      <div><dt data-en="TRT İç Yapımlar, current affairs programs (internship)">TRT İç Yapımlar, aktüel programlar (staj)</dt><dd data-en="Set assistant on current affairs shoots, 2024–2025">Aktüel çekimlerde set asistanlığı, 2024–2025</dd></div>
+      <div><dt data-en="OnArt Medya, digital advertising agency">OnArt Medya, dijital reklam ajansı</dt><dd data-en="Video production for social media ads, 2024–2025">Sosyal medya reklamları için video prodüksiyon, 2024–2025</dd></div>
+      <div><dt data-en="Tabii, drama department, dramaturgy team (internship)">Tabii, drama bölümü, dramaturg ekibi (staj)</dt><dd data-en="Script reading, evaluation and reports, 2023–2024">Senaryo okuma, değerlendirme ve raporlama, 2023–2024</dd></div>
+    </dl>
+
+    <h3 data-en="Education">Eğitim</h3>
+    <dl class="liste">
+      <div><dt data-en="Erciyes University">Erciyes Üniversitesi</dt><dd data-en="Radio, Television and Cinema, 2025–2027">Radyo, Televizyon ve Sinema, 2025–2027</dd></div>
+      <div><dt data-en="Kayseri University">Kayseri Üniversitesi</dt><dd data-en="Radio and Television Technologies, 2023–2025">Radyo ve Televizyon Teknolojileri, 2023–2025</dd></div>
+    </dl>
+    <a class="link" href="Oktay-Yildirim-CV.pdf" target="_blank" rel="noopener" style="margin-top: 18px" data-en="Open CV (PDF, Turkish)">CV'yi aç (PDF)</a>
+  </div>
+</section>
+
+</main>
+
+<!-- İLETİŞİM -->
+<footer class="iletisim" id="iletisim">
+  <div class="kap">
+    <h2 data-en="To talk about new projects, set collaborations and cinema.">Yeni projeler, set iş birlikleri ve sinema üzerine konuşmak için.</h2>
+    <a class="eposta" href="mailto:oktayildirim.film@gmail.com">oktayildirim.film@gmail.com</a>
+    <div class="alt-satir">
+      <span>Kayseri — İstanbul</span>
+      <a href="https://www.instagram.com/oktayldrm__/" target="_blank" rel="noopener">Instagram: @oktayldrm__</a>
+      <span>© 2026 Oktay Yıldırım</span>
+    </div>
   </div>
 </footer>
 
+<dialog id="showreel" aria-label="Showreel">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <video src="showreel.mp4" controls playsinline preload="none"></video>
+</dialog>
+
+<!-- PROJE: Perküsyon -->
+<dialog class="proje" id="proje-perkusyon" aria-label="Perküsyon">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <div class="ic">
+  <a class="oynatici" href="https://youtu.be/UcY90ZW2dgE" target="_blank" rel="noopener" data-youtube="UcY90ZW2dgE" data-baslik="Perküsyon">
+    <img src="images/perkusyon-still.jpg" alt="Perküsyon filminden kare: kaldırımda oturan sokak sanatçısı">
+    <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
+  </a>
+
+  <div class="detay">
+    <div>
+      <h2 class="baslik">Perküsyon</h2>
+      <p class="ozet" data-en="An ultra-short film about a street performer&#x27;s dream.">Bir sokak sanatçısının rüyasını işleyen ultra kısa film.</p>
+
+      <h2 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h2>
+      <p><b class="odul" data-en="First Prize">Birincilik Ödülü</b><br><span data-en="Golden Baklava Film Academy International Student Film Festival">Altın Baklava Film Akademisi Uluslararası Öğrenci Yarışması</span></p>
+      <p><b style="font-weight: 600" data-en="Official Selection">Resmi seçki</b><br><span data-en="2026 ESMoA Video Art + Film Festival: FREEDOM">2026 ESMoA Video Art + Film Festival: FREEDOM</span></p>
+
+      <!-- YÖNETMENİN NOTU: metni yaz, sonra bu satırı ve bölümün sonundaki kapanış işaretini sil.
+      <h2 class="alt" data-en="Director's note">Yönetmenin notu</h2>
+      <p data-en="İNGİLİZCE NOT">TÜRKÇE NOT</p>
+      -->
+    </div>
+    <aside>
+      <h2 class="alt" data-en="Credits">Künye</h2>
+      <dl class="kunye">
+        <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
+        <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
+        <div><dt data-en="Type">Tür</dt><dd data-en="Ultra-short film">Ultra kısa film</dd></div>
+        <!-- KÜNYE: bilgileri doldur, sonra bu satırı ve en alttaki kapanış işaretini sil.
+        <div><dt data-en="Runtime">Süre</dt><dd>00:00</dd></div>
+        <div><dt data-en="Cinematography">Görüntü</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Editing">Kurgu</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Sound">Ses</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Camera">Kamera</dt><dd>KAMERA, LENS</dd></div>
+        -->
+      </dl>
+    </aside>
+  </div>
+
+  <h2 style="margin-top: 72px" data-en="Poster and stills">Afiş ve kareler</h2>
+  <div class="kareler">
+    <figure><img src="images/perkusyon-poster.jpg" width="900" height="1278" loading="lazy" alt="Perküsyon film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+  </div>
+  </div>
+</dialog>
+
+<!-- PROJE: ÖD -->
+<dialog class="proje" id="proje-od" aria-label="ÖD">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <div class="ic">
+  <a class="oynatici" href="https://drive.google.com/file/d/1dwONJVElNNEQAlZmCQgyB2z1TgfFk35X/view" target="_blank" rel="noopener">
+    <img src="images/od-still.jpg" alt="ÖD filminden kare: gece, dükkân önünde telefonla konuşan bir adam">
+    <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
+  </a>
+
+  <div class="detay">
+    <div>
+      <h2 class="baslik">ÖD</h2>
+      <p class="ozet" data-en="A short film about a man trapped in time, exploring the breakdown of communication in modern relationships.">Zamana hapsolmuş bir adam üzerinden, modern ilişkilerdeki iletişim kopukluğunu işleyen bir kısa metraj.</p>
+
+      <h2 class="alt" data-en="Selections">Seçkiler</h2>
+      <p><b style="font-weight: 600" data-en="Finalist">Finalist</b><br><span data-en="3rd International Human, Culture and Society Short Film Competition">3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması</span></p>
+      <p><b style="font-weight: 600" data-en="Official Selection">Resmi seçki</b><br><span data-en="International Inter University Short Film Festival">International Inter University Short Film Festival</span></p>
+
+      <!-- YÖNETMENİN NOTU: metni yaz, sonra bu satırı ve bölümün sonundaki kapanış işaretini sil.
+      <h2 class="alt" data-en="Director's note">Yönetmenin notu</h2>
+      <p data-en="İNGİLİZCE NOT">TÜRKÇE NOT</p>
+      -->
+    </div>
+    <aside>
+      <h2 class="alt" data-en="Credits">Künye</h2>
+      <dl class="kunye">
+        <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
+        <div><dt data-en="Year">Yıl</dt><dd>2026</dd></div>
+        <div><dt data-en="Type">Tür</dt><dd data-en="Short film">Kısa film</dd></div>
+        <!-- KÜNYE: bilgileri doldur, sonra bu satırı ve en alttaki kapanış işaretini sil.
+        <div><dt data-en="Runtime">Süre</dt><dd>00:00</dd></div>
+        <div><dt data-en="Cinematography">Görüntü</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Editing">Kurgu</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Sound">Ses</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Camera">Kamera</dt><dd>KAMERA, LENS</dd></div>
+        -->
+      </dl>
+    </aside>
+  </div>
+
+  <h2 style="margin-top: 72px" data-en="Poster and stills">Afiş ve kareler</h2>
+  <div class="kareler">
+    <figure><img src="images/od-poster.jpg" width="900" height="1273" loading="lazy" alt="ÖD film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+  </div>
+  </div>
+</dialog>
+
+<!-- PROJE: The Second Bite -->
+<dialog class="proje" id="proje-the-second-bite" aria-label="The Second Bite">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <div class="ic">
+  <a class="oynatici" href="https://youtu.be/9LdnLrn6IQU" target="_blank" rel="noopener" data-youtube="9LdnLrn6IQU" data-baslik="The Second Bite">
+    <img src="images/second-bite-laurel.jpg" alt="The Second Bite animasyonundan kare: kâğıt üzerinde kara kalem ağaç çizimi">
+    <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
+  </a>
+
+  <div class="detay">
+    <div>
+      <h2 class="baslik">The Second Bite</h2>
+      <p class="ozet" data-en="A stop-motion animation in which the smartphone becomes the forbidden fruit, criticizing social media&#x27;s beauty standards.">Akıllı telefonun yasak meyveye dönüştüğü, sosyal medyanın güzellik algısını eleştiren kara kalem stop-motion animasyon.</p>
+
+      <h2 class="alt" data-en="Selections">Seçkiler</h2>
+      <p><b style="font-weight: 600" data-en="Official Selection">Resmi seçki</b><br><span data-en="Balkan Film Food Festival">Balkan Film Food Festival</span></p>
+
+      <!-- YÖNETMENİN NOTU: metni yaz, sonra bu satırı ve bölümün sonundaki kapanış işaretini sil.
+      <h2 class="alt" data-en="Director's note">Yönetmenin notu</h2>
+      <p data-en="İNGİLİZCE NOT">TÜRKÇE NOT</p>
+      -->
+    </div>
+    <aside>
+      <h2 class="alt" data-en="Credits">Künye</h2>
+      <dl class="kunye">
+        <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
+        <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
+        <div><dt data-en="Type">Tür</dt><dd data-en="Stop-motion animation">Stop-motion animasyon</dd></div>
+        <!-- KÜNYE: bilgileri doldur, sonra bu satırı ve en alttaki kapanış işaretini sil.
+        <div><dt data-en="Runtime">Süre</dt><dd>00:00</dd></div>
+        <div><dt data-en="Cinematography">Görüntü</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Editing">Kurgu</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Sound">Ses</dt><dd>İSİM</dd></div>
+        <div><dt data-en="Camera">Kamera</dt><dd>KAMERA, LENS</dd></div>
+        -->
+      </dl>
+    </aside>
+  </div>
+
+  <h2 style="margin-top: 72px" data-en="Poster and stills">Afiş ve kareler</h2>
+  <div class="kareler">
+    <figure><img src="images/second-bite-bts.jpg" width="374" height="560" loading="lazy" alt="The Second Bite film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+    <figure><img src="images/second-bite-poster.jpg" width="600" height="800" loading="lazy" alt="The Second Bite çekimi: tripodlar ve çizim masası"><figcaption data-en="Behind the scenes">Kamera arkası</figcaption></figure>
+  </div>
+  </div>
+</dialog>
+
 <script>
-  // fill sprocket holes (ekran genişliğine göre)
-  function fillHoles(){
-    document.querySelectorAll('.filmstrip .holes').forEach(el => {
-      el.innerHTML = '';
-      const count = Math.floor(el.clientWidth / 26);
-      for(let i = 0; i < count; i++){
-        el.appendChild(document.createElement('span'));
-      }
-    });
-  }
-  fillHoles();
-  window.addEventListener('resize', fillHoles);
+// TR / EN geçişi
+// Türkçe metin HTML'de yazıyor, İngilizcesi aynı etiketin data-en="..." kısmında.
+// Yeni bir metin eklerken ikisini yan yana yazman yeterli.
+(function () {
+  var html = document.documentElement;
+  var metinler = document.querySelectorAll('[data-en]');
+  metinler.forEach(function (el) { el.dataset.tr = el.textContent; });
+  var dugme = document.getElementById('dil');
 
-  // scroll reveal
-  const reels = document.querySelectorAll('.reel');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  reels.forEach(r => io.observe(r));
-
-  // TR / EN geçişi — Türkçe metin HTML'in içinde, İngilizce çeviriler burada
-  const EN = {
-    nav_program: "Screening Program",
-    nav_contact: "Contact",
-    eyebrow: "Director — Radio, Television and Cinema",
-    pitch1: "I study Radio, Television and Cinema at Erciyes University. In my projects, I like to tell stories about the moments where time, memory and contemporary communication break down. The projects I have directed have taken part in various national and international competitions and festivals.",
-    pitch2: "I gained my on-set and desk-based experience in television and digital production environments: I took part in the shooting process of current affairs programs at TRT İç Yapımlar, and in script evaluation and dramaturgy work at TRT Tabii.",
-    sec_program: "Screening Program",
-    sec_note: "6 Projects — 2024–2026",
-    bts_still: "Still",
-    bts_behind: "Behind the Scenes",
-    watch: "Watch",
-    od_logline: "A short film about a man trapped in time, exploring the breakdown of communication in modern relationships.",
-    od_b1: "🏆International Inter University Short Film Festival — Official Selection",
-    od_b2: "🏆3rd International Human, Culture and Society Short Film Competition — Finalist",
-    sb_logline: "A stop-motion animation in which the smartphone becomes the forbidden fruit, criticizing social media's beauty standards.",
-    sb_b1: "🏆Balkan Film Food Festival — Official Selection",
-    pk_logline: "An ultra-short film about a street performer's dream.",
-    pk_b1: "🏆Golden Baklava Film Academy International Student Film Festival — First Prize",
-    pk_b2: "🏆2026 ESMoA Video Art + Film Festival: FREEDOM — Official Selection",
-    bc_logline: "A critique of today's society, built on an old TV program (Adam Olacak Çocuk).",
-    bc_b1: "🏆TRT GİY — Second Prize",
-    nk_logline: "A radio play between a grandfather and his grandchild, alluding to the modern world order.",
-    nk_b1: "🏆TRT GİY — Special Award",
-    gz_logline: "A playful look at the act of crying.",
-    gz_b1: "Independent Project",
-    ft_h2: "To talk about new projects, set collaborations and cinema.",
-    lbl_email: "Email",
-    lbl_phone: "Phone",
-    lbl_location: "Location"
-  };
-
-  const i18nEls = document.querySelectorAll('[data-i18n]');
-  i18nEls.forEach(el => { el.dataset.tr = el.innerHTML; });
-
-  function setLang(lang){
-    i18nEls.forEach(el => {
-      const en = EN[el.dataset.i18n];
-      el.innerHTML = (lang === 'en' && en) ? en : el.dataset.tr;
-    });
-    document.documentElement.lang = lang;
-    document.title = lang === 'en' ? 'Oktay Yıldırım — Director' : 'Oktay Yıldırım — Yönetmen';
-    document.querySelectorAll('#langToggle [data-l]').forEach(s => {
-      s.classList.toggle('active', s.dataset.l === lang);
-    });
-    try { localStorage.setItem('lang', lang); } catch(e) {}
+  function dilSec(dil) {
+    metinler.forEach(function (el) { el.textContent = el.dataset[dil]; });
+    html.lang = dil;
+    if (dugme) {
+      dugme.textContent = dil === 'tr' ? 'EN' : 'TR';
+      dugme.setAttribute('aria-label', dil === 'tr' ? 'Switch to English' : "Türkçe'ye geç");
+    }
+    try { localStorage.setItem('lang', dil); } catch (e) {}
   }
 
-  let saved = null;
-  try { saved = localStorage.getItem('lang'); } catch(e) {}
-  const browserIsTR = (navigator.language || 'tr').toLowerCase().startsWith('tr');
-  setLang(saved || (browserIsTR ? 'tr' : 'en'));
+  var kayitli = null;
+  try { kayitli = localStorage.getItem('lang'); } catch (e) {}
+  var tarayici = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+  dilSec(kayitli === 'tr' || kayitli === 'en' ? kayitli : tarayici);
+  if (dugme) dugme.addEventListener('click', function () { dilSec(html.lang === 'tr' ? 'en' : 'tr'); });
 
-  document.getElementById('langToggle').addEventListener('click', () => {
-    setLang(document.documentElement.lang === 'en' ? 'tr' : 'en');
+  // Girişte arka planda akan video
+  var video = document.getElementById('giris-video');
+  var durdur = document.getElementById('durdur');
+  if (video && durdur) {
+    var ikon = durdur.querySelector('path');
+    var guncelle = function () {
+      ikon.setAttribute('d', video.paused ? 'M3 1L14 8L3 15Z' : 'M3 2H6V14H3ZM10 2H13V14H10Z');
+    };
+    video.addEventListener('play', guncelle);
+    video.addEventListener('pause', guncelle);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    guncelle();
+    durdur.addEventListener('click', function () {
+      if (video.paused) video.play(); else video.pause();
+    });
+  }
+
+  // "Showreel izle" düğmesi videoyu pencerede sesli açar
+  var pencere = document.getElementById('showreel');
+  var ac = document.getElementById('showreel-ac');
+  if (pencere && ac && pencere.showModal) {
+    var reel = pencere.querySelector('video');
+    ac.addEventListener('click', function (e) {
+      e.preventDefault();
+      pencere.showModal();
+      var p = reel.play();
+      if (p) p.catch(function () {});
+    });
+    pencere.addEventListener('close', function () { reel.pause(); });
+    pencere.addEventListener('click', function (e) { if (e.target === pencere) pencere.close(); });
+  }
+
+  // "Projeyi incele" düğmeleri proje penceresini açar
+  document.querySelectorAll('[data-proje]').forEach(function (d) {
+    var p = document.getElementById(d.dataset.proje);
+    d.addEventListener('click', function () { p.showModal(); p.scrollTop = 0; });
+    p.addEventListener('click', function (e) { if (e.target === p) p.close(); });
   });
-</script>
 
+  // YouTube videosu tıklanınca pencerenin içinde açılır, pencere kapanınca durur
+  document.querySelectorAll('[data-youtube]').forEach(function (oynatici) {
+    oynatici.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var kutu = document.createElement('div');
+      kutu.className = 'oynatici';
+      var cerceve = document.createElement('iframe');
+      cerceve.src = 'https://www.youtube-nocookie.com/embed/' + oynatici.dataset.youtube + '?autoplay=1&rel=0';
+      cerceve.title = oynatici.dataset.baslik;
+      cerceve.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      cerceve.allowFullscreen = true;
+      cerceve.referrerPolicy = 'strict-origin-when-cross-origin';
+      kutu.appendChild(cerceve);
+      var pencere = oynatici.closest('dialog');
+      oynatici.replaceWith(kutu);
+      pencere.addEventListener('close', function () { kutu.replaceWith(oynatici); }, { once: true });
+    });
+  });
+})();
+</script>
 </body>
 </html>
