@@ -196,9 +196,38 @@ dialog form button { padding: 12px 20px; background: none; border: 0; color: inh
 .cv:hover { background: var(--sari); color: var(--zemin); }
 
 body:has(dialog[open]) { overflow: hidden; }
+
+/* ===== Film şeridi ve zaman kodu =====
+   Koyuluğu için fill renklerini, hızı için script'teki sayıları değiştir. */
+.serit { display: none; }
+@media (min-width: 1280px) {
+  .serit {
+    display: block; position: fixed; z-index: 5; top: 0; bottom: 0; width: 40px; pointer-events: none;
+    background: #080807 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44'%3E%3Crect x='11' y='9' width='18' height='26' rx='4' fill='%232b2b26'/%3E%3C/svg%3E") 0 0 / 40px 44px repeat-y;
+  }
+  .serit.sol { left: 0; border-right: 1px solid #23231f; }
+  .serit.sag { right: 0; border-left: 1px solid #23231f; }
+  .durdur { right: 60px; }
+}
+.zaman { display: none; }
+@media (min-width: 760px) {
+  .zaman {
+    display: flex; align-items: center; gap: 9px; position: fixed; z-index: 6; top: 21px; left: 50%; transform: translateX(-50%);
+    padding: 5px 12px; border-radius: 4px; background: rgba(13,13,12,.94); color: var(--yazi-2);
+    font: 500 15px/1.4 var(--metin); font-variant-numeric: tabular-nums; letter-spacing: .06em; pointer-events: none;
+  }
+  .zaman::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sari); }
+}
+/* Geniş ekranda soldaki boşlukta durur, içeriğin üstüne binmez */
+@media (min-width: 1560px) { .zaman { left: 56px; transform: none; } }
 </style>
 </head>
 <body>
+
+<!-- Film şeridi ve zaman kodu (süs) -->
+<div class="serit sol" aria-hidden="true"></div>
+<div class="serit sag" aria-hidden="true"></div>
+<div class="zaman" aria-hidden="true"><span id="zaman">00:00:00:00</span></div>
 
 <header class="kap ust" id="top">
   <a class="isim" href="#top">Oktay Yıldırım</a>
@@ -648,6 +677,22 @@ body:has(dialog[open]) { overflow: hidden; }
   var tarayici = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
   dilSec(kayitli === 'tr' || kayitli === 'en' ? kayitli : tarayici);
   if (dugme) dugme.addEventListener('click', function () { dilSec(html.lang === 'tr' ? 'en' : 'tr'); });
+
+  // Film şeridi sayfayla akar, zaman kodu kaydırdıkça ilerler (24 kare = 1 saniye)
+  (function () {
+    var seritler = document.querySelectorAll('.serit'), yazi = document.getElementById('zaman'), bekliyor = false;
+    var sabit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function iki(n) { return (n < 10 ? '0' : '') + n; }
+    function ciz() {
+      bekliyor = false;
+      var y = Math.max(0, window.scrollY);
+      var kare = Math.floor(y / 4), sn = Math.floor(kare / 24);
+      yazi.textContent = '00:' + iki(Math.floor(sn / 60)) + ':' + iki(sn % 60) + ':' + iki(kare % 24);
+      if (!sabit) seritler.forEach(function (s) { s.style.backgroundPositionY = (-y * 0.45) + 'px'; });
+    }
+    window.addEventListener('scroll', function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } }, { passive: true });
+    ciz();
+  })();
 
   // Girişte arka planda akan video
   var video = document.getElementById('giris-video');
