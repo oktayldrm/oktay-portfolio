@@ -71,7 +71,7 @@ h2 { font: 600 44px/1 var(--baslik); }
 .dil:hover { color: var(--sari); }
 
 /* Giriş videosu */
-.giris { position: relative; overflow: hidden; height: clamp(300px, 46vw, 780px); }
+.giris { position: relative; overflow: hidden; /* Ekranın yüksekliğine göre ayarlanır: isim ve düğmeler açılışta görünsün */ height: max(300px, min(46vw, 780px, 100vh - 250px)); height: max(300px, min(46vw, 780px, 100svh - 250px)); }
 /* %120: videonun altındaki gömülü altyazılar görünmesin diye */
 .giris video { width: 100%; height: 120%; object-fit: cover; object-position: 50% 15%; }
 .giris::after {
@@ -79,7 +79,7 @@ h2 { font: 600 44px/1 var(--baslik); }
   background: linear-gradient(to top, #0d0d0c 0%, rgba(13,13,12,.92) 8%, rgba(13,13,12,.72) 18%, rgba(13,13,12,.42) 31%, rgba(13,13,12,.16) 45%, rgba(13,13,12,0) 60%);
 }
 .durdur { position: absolute; z-index: 1; top: 16px; right: clamp(12px, 3vw, 40px); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(13,13,12,.7); border: 0; border-radius: 4px; cursor: pointer; }
-.kunye-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: 12px; }
+.kunye-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; position: relative; z-index: 1; margin-top: -70px; }
 .kunye-ust > div:first-child { flex: 1 1 480px; min-width: 0; }
 .ad { font: 700 clamp(60px, 9.4vw, 124px)/.92 var(--baslik); letter-spacing: -.01em; }
 .tanim { margin-top: 18px; font-size: 21px; max-width: 560px; color: var(--yazi-2); }
@@ -95,7 +95,7 @@ h2 { font: 600 44px/1 var(--baslik); }
 .buyuk { display: flex; flex-wrap: wrap; background: var(--kart); }
 .buyuk.ters { flex-wrap: wrap-reverse; margin-top: 56px; }
 .buyuk .gorsel { flex: 999 1 560px; min-width: 0; }
-.buyuk .gorsel img { width: 100%; height: 100%; min-height: 220px; max-height: 460px; aspect-ratio: 16 / 9; object-fit: cover; }
+.buyuk .gorsel img { width: 100%; height: 100%; min-height: 220px; max-height: 600px; aspect-ratio: 16 / 9; object-fit: cover; }
 .buyuk .yazi { flex: 1 1 320px; min-width: 0; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .buyuk h3 { font: 700 60px/.95 var(--baslik); }
 .aciklama { color: var(--yazi-2); }
@@ -104,7 +104,8 @@ h2 { font: 600 44px/1 var(--baslik); }
 .secki { font-weight: 500; }
 .izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px 32px; margin-top: 56px; }
 .is { display: flex; flex-direction: column; gap: 10px; }
-.is img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.is .gorsel { aspect-ratio: 16 / 9; }
+.is img { width: 100%; height: 100%; object-fit: cover; }
 .is h3 { margin-top: 10px; font: 600 36px/1.05 var(--baslik); }
 
 /* Hakkında */
@@ -112,7 +113,7 @@ h2 { font: 600 44px/1 var(--baslik); }
 .hakkinda > img { flex: 1 1 300px; min-width: 0; max-width: 440px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
 .hakkinda > div { flex: 2 1 420px; min-width: 0; }
 .hakkinda p { margin-top: 20px; font-size: 20px; max-width: 620px; }
-.hakkinda h3, .detay h2.alt { font: 600 20px/1.4 var(--metin); margin: 36px 0 8px; }
+.hakkinda h3, .detay h3.alt { font: 600 20px/1.4 var(--metin); margin: 36px 0 8px; }
 .liste { max-width: 640px; border-bottom: 1px solid var(--cizgi); }
 .liste > div { padding: 14px 0; border-top: 1px solid var(--cizgi); }
 .liste dt { font-weight: 600; }
@@ -144,8 +145,8 @@ dialog form button { padding: 12px 20px; background: none; border: 0; color: inh
 .detay > aside { flex: 1 1 280px; min-width: 0; }
 .detay h2.baslik { font: 700 clamp(56px, 9vw, 116px)/.92 var(--baslik); }
 .detay .ozet { margin-top: 20px; font-size: 22px; line-height: 1.45; max-width: 600px; }
-.detay h2.alt { margin: 44px 0 10px; }
-.detay aside h2.alt { margin: 0 0 12px; }
+.detay h3.alt { margin: 44px 0 10px; }
+.detay aside h3.alt { margin: 0 0 12px; }
 .detay p + p { margin-top: 14px; }
 .kunye { border-bottom: 1px solid var(--cizgi); }
 .kunye > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--cizgi); }
@@ -170,6 +171,33 @@ dialog form button { padding: 12px 20px; background: none; border: 0; color: inh
 .proje { max-height: 94vh; overflow-y: auto; background: var(--zemin); }
 .proje form { position: sticky; top: 0; z-index: 2; }
 .proje .ic { padding: 0 clamp(20px, 4vw, 40px) 48px; }
+/* Ödül ve seçkiler */
+.oduller { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 620px; }
+.oduller li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: 1px solid var(--sari); border-radius: 4px; background: rgba(245,194,62,.08); text-align: center; }
+.oduller p { flex: 1; margin: 0; }
+.oduller b { display: block; font: 700 30px/1.05 var(--baslik); color: var(--sari); }
+.oduller span { display: block; margin-top: 6px; line-height: 1.35; }
+.defne { flex: none; width: 34px; height: 52px; color: var(--sari); }
+.defne path, .defne ellipse { transform-box: view-box; }
+.defne.sag { transform: scaleX(-1); }
+
+/* Boş bırakılan künye satırı, not ve görsel alanı görünmez */
+.kunye > div:has(dd:empty), .not:has(p:empty) { display: none; }
+.kareler:not(:has(figure)) { display: none; }
+.kareler { margin-top: 56px; }
+
+/* Görseller soluk durur, fareyle üstüne gelince aydınlanır */
+.gorsel, .oynatici { overflow: hidden; }
+.gorsel[data-gorsel] { cursor: pointer; }
+.kirp img { scale: 1.05; }
+@media (hover: hover) {
+  .gorsel img { filter: grayscale(.45) brightness(.8); transition: filter .4s ease; }
+  .gorsel:hover img, .buyuk:hover .gorsel img, .is:hover .gorsel img, .is:focus-within .gorsel img, .buyuk:focus-within .gorsel img { filter: none; }
+}
+
+.cv { margin-top: 36px; padding: 18px 32px; font-size: 22px; border-color: var(--sari); color: var(--sari); }
+.cv:hover { background: var(--sari); color: var(--zemin); }
+
 body:has(dialog[open]) { overflow: hidden; }
 </style>
 </head>
@@ -214,13 +242,13 @@ body:has(dialog[open]) { overflow: hidden; }
 
   <!-- Perküsyon -->
   <article class="buyuk">
-    <div class="gorsel"><img src="images/perkusyon-still.jpg" width="768" height="432" alt="Perküsyon filminden kare: kaldırımda oturan sokak sanatçısı"></div>
+    <div class="gorsel" data-gorsel="proje-perkusyon"><img src="images/perkusyon-still.jpg" width="768" height="432" alt="Perküsyon filminden kare: kaldırımda oturan sokak sanatçısı"></div>
     <div class="yazi">
       <p class="odul"><b style="font-weight: 600" data-en="First Prize">Birincilik Ödülü</b><br><span data-en="Golden Baklava Film Academy International Student Film Festival">Altın Baklava Film Akademisi Uluslararası Öğrenci Yarışması</span></p>
       <h3>Perküsyon</h3>
       <p class="aciklama" data-en="An ultra-short film about a street performer&#x27;s dream.">Bir sokak sanatçısının rüyasını işleyen ultra kısa film.</p>
-      <p class="kucuk" data-en="Official Selection, 2026 ESMoA Video Art + Film Festival: FREEDOM">Resmi seçki, 2026 ESMoA Video Art + Film Festival: FREEDOM</p>
-      <p class="kucuk" data-en="Director, 2025">Yönetmen, 2025</p>
+      <p class="odul"><b style="font-weight: 600" data-en="Official Selection">Resmi Seçki</b><br><span data-en="2026 ESMoA Video Art + Film Festival: FREEDOM">2026 ESMoA Video Art + Film Festival: FREEDOM</span></p>
+      <p class="kucuk" data-en="Fiction">Kurmaca</p>
       <div class="linkler">
         <button class="link dugme-link" type="button" data-proje="proje-perkusyon" data-en="View project">Projeyi incele</button>
         <a class="link" href="https://youtu.be/UcY90ZW2dgE" target="_blank" rel="noopener" data-en="Watch">İzle</a>
@@ -230,45 +258,47 @@ body:has(dialog[open]) { overflow: hidden; }
 
   <div class="izgara">
       <article class="is">
-        <img src="images/baris-manco.png" width="988" height="758" loading="lazy" alt="Bu Çocuk Neden Böyle Oldu? videosundan kare: stüdyoda uzun saçlı, bıyıklı sunucu" style="object-position: 50% 15%">
+        <div class="gorsel kirp" data-gorsel="proje-bu-cocuk"><img src="images/baris-manco.png" width="988" height="758" loading="lazy" alt="Bu Çocuk Neden Böyle Oldu? videosundan kare: stüdyoda uzun saçlı, bıyıklı sunucu" style="object-position: 50% 15%"></div>
         <h3>Bu Çocuk Neden Böyle Oldu?</h3>
         <p class="odul" data-en="TRT GİY Second Prize">TRT GİY İkincilik Ödülü</p>
         <p class="aciklama" data-en="A critique of today&#x27;s society, built on an old TV program (Adam Olacak Çocuk).">Eski bir TV programı (Adam Olacak Çocuk) esas alınarak yapılmış, günümüz toplumuna dair bir eleştiri.</p>
         <p class="kucuk" data-en="Social media content">Sosyal medya içeriği</p>
         <div class="linkler">
+          <button class="link dugme-link" type="button" data-proje="proje-bu-cocuk" data-en="View project">Projeyi incele</button>
           <a class="link" href="https://youtu.be/7P_rdNcnk50" target="_blank" rel="noopener" data-en="Watch">İzle</a>
         </div>
       </article>
       <article class="is">
-        <img src="images/alfa-kotuluk.png" width="1200" height="675" loading="lazy" alt="Alfa Kötülük afişi: karanlıkta, masa üstünde bir mikrofon">
+        <div class="gorsel" data-gorsel="proje-alfa-kotuluk"><img src="images/alfa-kotuluk-22.png" width="430" height="632" loading="lazy" alt="NEWO Alfa Kötülük afişi: yanan bir mikrofonun iki yanında dede ve torun" style="object-position: 50% 32%"></div>
         <h3>NEWO Alfa Kötülük</h3>
         <p class="odul" data-en="TRT GİY Special Award">TRT GİY Özel Ödül</p>
         <p class="aciklama" data-en="A radio play between a grandfather and his grandchild, alluding to the modern world order.">Dede ve torun arasında geçen, modern dünya düzenine atıfta bulunan bir radyo tiyatrosu.</p>
         <p class="kucuk" data-en="Radio play">Radyo tiyatrosu</p>
         <div class="linkler">
+          <button class="link dugme-link" type="button" data-proje="proje-alfa-kotuluk" data-en="View project">Projeyi incele</button>
           <a class="link" href="https://youtu.be/uNdYZLeVZ08" target="_blank" rel="noopener" data-en="Listen">Dinle</a>
         </div>
       </article>
       <article class="is">
-        <img src="images/od-still.jpg" width="800" height="450" loading="lazy" alt="ÖD filminden kare: gece, dükkân önünde telefonla konuşan bir adam">
+        <div class="gorsel" data-gorsel="proje-od"><img src="images/od-still.jpg" width="800" height="450" loading="lazy" alt="ÖD filminden kare: gece, dükkân önünde telefonla konuşan bir adam"></div>
         <h3>ÖD</h3>
-        <p class="secki" data-en="Finalist, 3rd International Human, Culture and Society Short Film Competition">Finalist, 3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması</p>
-        <p class="secki" data-en="Official Selection, International Inter University Short Film Festival">Resmi seçki, International Inter University Short Film Festival</p>
+        <p class="odul" data-en="Finalist, 3rd International Human, Culture and Society Short Film Competition">Finalist, 3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması</p>
+        <p class="odul" data-en="Official Selection, International Inter University Short Film Festival">Resmi Seçki, International Inter University Short Film Festival</p>
         <p class="aciklama" data-en="A short film about a man trapped in time, exploring the breakdown of communication in modern relationships.">Zamana hapsolmuş bir adam üzerinden, modern ilişkilerdeki iletişim kopukluğunu işleyen bir kısa metraj.</p>
-        <p class="kucuk" data-en="Director, 2026">Yönetmen, 2026</p>
+        <p class="kucuk" data-en="Fiction">Kurmaca</p>
         <div class="linkler">
           <button class="link dugme-link" type="button" data-proje="proje-od" data-en="View project">Projeyi incele</button>
           <a class="link" href="https://drive.google.com/file/d/1dwONJVElNNEQAlZmCQgyB2z1TgfFk35X/view" target="_blank" rel="noopener" data-en="Watch">İzle</a>
         </div>
       </article>
       <article class="is">
-        <img src="images/second-bite-laurel.jpg" width="683" height="384" loading="lazy" alt="The Second Bite animasyonundan kare: kâğıt üzerinde kara kalem ağaç çizimi">
+        <div class="gorsel" data-gorsel="proje-second-bite"><img src="images/second-bite-laurel.jpg" width="683" height="384" loading="lazy" alt="The Second Bite animasyonundan kare: kâğıt üzerinde kara kalem ağaç çizimi"></div>
         <h3>The Second Bite</h3>
-        <p class="secki" data-en="Official Selection, Balkan Film Food Festival">Resmi seçki, Balkan Film Food Festival</p>
+        <p class="odul" data-en="Official Selection, Balkan Film Food Festival">Resmi Seçki, Balkan Film Food Festival</p>
         <p class="aciklama" data-en="A stop-motion animation in which the smartphone becomes the forbidden fruit, criticizing social media&#x27;s beauty standards.">Akıllı telefonun yasak meyveye dönüştüğü, sosyal medyanın güzellik algısını eleştiren kara kalem stop-motion animasyon.</p>
-        <p class="kucuk" data-en="Director, 2025">Yönetmen, 2025</p>
+        <p class="kucuk" data-en="Stop-motion animation">Stop-motion animasyon</p>
         <div class="linkler">
-          <button class="link dugme-link" type="button" data-proje="proje-the-second-bite" data-en="View project">Projeyi incele</button>
+          <button class="link dugme-link" type="button" data-proje="proje-second-bite" data-en="View project">Projeyi incele</button>
           <a class="link" href="https://youtu.be/9LdnLrn6IQU" target="_blank" rel="noopener" data-en="Watch">İzle</a>
         </div>
       </article>
@@ -280,9 +310,12 @@ body:has(dialog[open]) { overflow: hidden; }
       <h3>G'ÖZYAŞI</h3>
       <p class="aciklama" data-en="A playful look at the act of crying.">"Ağlamak" eylemine eğlenceli bir bakış açısı.</p>
       <p class="kucuk" data-en="Independent project">Bağımsız proje</p>
-      <div class="linkler"><a class="link" href="https://youtu.be/Z3plawh_Ksc" target="_blank" rel="noopener" data-en="Watch">İzle</a></div>
+      <div class="linkler">
+        <button class="link dugme-link" type="button" data-proje="proje-gozyasi" data-en="View project">Projeyi incele</button>
+        <a class="link" href="https://youtu.be/Z3plawh_Ksc" target="_blank" rel="noopener" data-en="Watch">İzle</a>
+      </div>
     </div>
-    <div class="gorsel"><img src="images/gozyasi.png" width="1200" height="675" loading="lazy" alt="G'ÖZYAŞI videosundan kare: işlemeli cam şişe"></div>
+    <div class="gorsel" data-gorsel="proje-gozyasi"><img src="images/gozyasi.png" width="1200" height="675" loading="lazy" alt="G'ÖZYAŞI videosundan kare: işlemeli cam şişe"></div>
   </article>
 </section>
 
@@ -300,12 +333,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <div><dt data-en="Tabii, drama department, dramaturgy team (internship)">Tabii, drama bölümü, dramaturg ekibi (staj)</dt><dd data-en="Script reading, evaluation and reports, 2023–2024">Senaryo okuma, değerlendirme ve raporlama, 2023–2024</dd></div>
     </dl>
 
-    <h3 data-en="Education">Eğitim</h3>
-    <dl class="liste">
-      <div><dt data-en="Erciyes University">Erciyes Üniversitesi</dt><dd data-en="Radio, Television and Cinema, 2025–2027">Radyo, Televizyon ve Sinema, 2025–2027</dd></div>
-      <div><dt data-en="Kayseri University">Kayseri Üniversitesi</dt><dd data-en="Radio and Television Technologies, 2023–2025">Radyo ve Televizyon Teknolojileri, 2023–2025</dd></div>
-    </dl>
-    <a class="link" href="Oktay-Yildirim-CV.pdf" target="_blank" rel="noopener" style="margin-top: 18px" data-en="Open CV (PDF, Turkish)">CV'yi aç (PDF)</a>
+    <a class="dugme cv" href="Oktay-Yildirim-CV.pdf" target="_blank" rel="noopener"><span data-en="View my CV (PDF, Turkish)">CV'mi görüntüle (PDF)</span></a>
   </div>
 </section>
 
@@ -329,144 +357,260 @@ body:has(dialog[open]) { overflow: hidden; }
   <video src="showreel.mp4" controls playsinline preload="none"></video>
 </dialog>
 
-<!-- PROJE: Perküsyon -->
+<!-- ========== PROJE: Perküsyon ========== -->
 <dialog class="proje" id="proje-perkusyon" aria-label="Perküsyon">
   <form method="dialog"><button data-en="Close">Kapat</button></form>
   <div class="ic">
-  <a class="oynatici" href="https://youtu.be/UcY90ZW2dgE" target="_blank" rel="noopener" data-youtube="UcY90ZW2dgE" data-baslik="Perküsyon">
-    <img src="images/perkusyon-still.jpg" alt="Perküsyon filminden kare: kaldırımda oturan sokak sanatçısı">
-    <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
-  </a>
-
-  <div class="detay">
-    <div>
-      <h2 class="baslik">Perküsyon</h2>
-      <p class="ozet" data-en="An ultra-short film about a street performer&#x27;s dream.">Bir sokak sanatçısının rüyasını işleyen ultra kısa film.</p>
-
-      <h2 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h2>
-      <p><b class="odul" data-en="First Prize">Birincilik Ödülü</b><br><span data-en="Golden Baklava Film Academy International Student Film Festival">Altın Baklava Film Akademisi Uluslararası Öğrenci Yarışması</span></p>
-      <p><b style="font-weight: 600" data-en="Official Selection">Resmi seçki</b><br><span data-en="2026 ESMoA Video Art + Film Festival: FREEDOM">2026 ESMoA Video Art + Film Festival: FREEDOM</span></p>
-
-      <!-- YÖNETMENİN NOTU: metni yaz, sonra bu satırı ve bölümün sonundaki kapanış işaretini sil.
-      <h2 class="alt" data-en="Director's note">Yönetmenin notu</h2>
-      <p data-en="İNGİLİZCE NOT">TÜRKÇE NOT</p>
-      -->
+    <a class="oynatici" href="https://youtu.be/UcY90ZW2dgE" target="_blank" rel="noopener" data-youtube="UcY90ZW2dgE" data-baslik="Perküsyon">
+      <img src="images/perkusyon-still.jpg" loading="lazy" alt="Perküsyon filminden kare">
+      <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
+    </a>
+    <div class="detay">
+      <div>
+        <h2 class="baslik">Perküsyon</h2>
+        <p class="ozet" data-en="An ultra-short film about a street performer&#x27;s dream.">Bir sokak sanatçısının rüyasını işleyen ultra kısa film.</p>
+        <h3 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h3>
+        <ul class="oduller">
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="First Prize">Birincilik Ödülü</b><span data-en="Golden Baklava Film Academy International Student Film Festival">Altın Baklava Film Akademisi Uluslararası Öğrenci Yarışması</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="Official Selection">Resmi Seçki</b><span data-en="2026 ESMoA Video Art + Film Festival: FREEDOM">2026 ESMoA Video Art + Film Festival: FREEDOM</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+        </ul>
+        <!-- YÖNETMENİN NOTU: Türkçesini iki etiket arasına, İngilizcesini data-en içine yaz. Boşken sitede görünmez. -->
+        <div class="not">
+          <h3 class="alt" data-en="Director&#x27;s note">Yönetmenin notu</h3>
+          <p data-en=""></p>
+        </div>
+      </div>
+      <aside>
+        <h3 class="alt" data-en="Credits">Künye</h3>
+        <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
+        <dl class="kunye">
+          <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
+          <div><dt data-en="Type">Tür</dt><dd data-en="Fiction">Kurmaca</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
+          <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
+          <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
+          <div><dt data-en="Sound">Ses</dt><dd></dd></div>
+          <div><dt data-en="Camera">Kamera</dt><dd></dd></div>
+        </dl>
+      </aside>
     </div>
-    <aside>
-      <h2 class="alt" data-en="Credits">Künye</h2>
-      <dl class="kunye">
-        <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
-        <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
-        <div><dt data-en="Type">Tür</dt><dd data-en="Ultra-short film">Ultra kısa film</dd></div>
-        <!-- KÜNYE: bilgileri doldur, sonra bu satırı ve en alttaki kapanış işaretini sil.
-        <div><dt data-en="Runtime">Süre</dt><dd>00:00</dd></div>
-        <div><dt data-en="Cinematography">Görüntü</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Editing">Kurgu</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Sound">Ses</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Camera">Kamera</dt><dd>KAMERA, LENS</dd></div>
-        -->
-      </dl>
-    </aside>
-  </div>
-
-  <h2 style="margin-top: 72px" data-en="Poster and stills">Afiş ve kareler</h2>
-  <div class="kareler">
-    <figure><img src="images/perkusyon-poster.jpg" width="900" height="1278" loading="lazy" alt="Perküsyon film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
-  </div>
+    <!-- GÖRSELLER: yeni kare eklemek için bir <figure> satırını kopyalayıp dosya adını değiştir. -->
+    <div class="kareler">
+      <figure><img src="images/perkusyon-poster.jpg" width="900" height="1278" loading="lazy" alt="Perküsyon film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+    </div>
   </div>
 </dialog>
 
-<!-- PROJE: ÖD -->
+<!-- ========== PROJE: Bu Çocuk Neden Böyle Oldu? ========== -->
+<dialog class="proje" id="proje-bu-cocuk" aria-label="Bu Çocuk Neden Böyle Oldu?">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <div class="ic">
+    <a class="oynatici kirp" href="https://youtu.be/7P_rdNcnk50" target="_blank" rel="noopener" data-youtube="7P_rdNcnk50" data-baslik="Bu Çocuk Neden Böyle Oldu?">
+      <img src="images/baris-manco.png" loading="lazy" alt="Bu Çocuk Neden Böyle Oldu? videosundan kare" style="object-position: 50% 15%">
+      <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the video">Videoyu izle</span></span>
+    </a>
+    <div class="detay">
+      <div>
+        <h2 class="baslik">Bu Çocuk Neden Böyle Oldu?</h2>
+        <p class="ozet" data-en="A critique of today&#x27;s society, built on an old TV program (Adam Olacak Çocuk).">Eski bir TV programı (Adam Olacak Çocuk) esas alınarak yapılmış, günümüz toplumuna dair bir eleştiri.</p>
+        <h3 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h3>
+        <ul class="oduller">
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="Second Prize">İkincilik Ödülü</b><span data-en="TRT GİY">TRT GİY</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+        </ul>
+        <!-- YÖNETMENİN NOTU: Türkçesini iki etiket arasına, İngilizcesini data-en içine yaz. Boşken sitede görünmez. -->
+        <div class="not">
+          <h3 class="alt" data-en="Director&#x27;s note">Yönetmenin notu</h3>
+          <p data-en=""></p>
+        </div>
+      </div>
+      <aside>
+        <h3 class="alt" data-en="Credits">Künye</h3>
+        <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
+        <dl class="kunye">
+          <div><dt data-en="Type">Tür</dt><dd data-en="Social media content">Sosyal medya içeriği</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd></dd></div>
+          <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
+          <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
+          <div><dt data-en="Sound">Ses</dt><dd></dd></div>
+          <div><dt data-en="Camera">Kamera</dt><dd></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <!-- GÖRSELLER: yeni kare eklemek için bir <figure> satırını kopyalayıp dosya adını değiştir. -->
+    <div class="kareler">
+    </div>
+  </div>
+</dialog>
+
+<!-- ========== PROJE: NEWO Alfa Kötülük ========== -->
+<dialog class="proje" id="proje-alfa-kotuluk" aria-label="NEWO Alfa Kötülük">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <div class="ic">
+    <a class="oynatici" href="https://youtu.be/uNdYZLeVZ08" target="_blank" rel="noopener" data-youtube="uNdYZLeVZ08" data-baslik="NEWO Alfa Kötülük">
+      <img src="images/alfa-kotuluk.png" loading="lazy" alt="Alfa Kötülük kapak görseli: karanlıkta bir mikrofon">
+      <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Listen">Dinle</span></span>
+    </a>
+    <div class="detay">
+      <div>
+        <h2 class="baslik">NEWO Alfa Kötülük</h2>
+        <p class="ozet" data-en="A radio play between a grandfather and his grandchild, alluding to the modern world order.">Dede ve torun arasında geçen, modern dünya düzenine atıfta bulunan bir radyo tiyatrosu.</p>
+        <h3 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h3>
+        <ul class="oduller">
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="Special Award">Özel Ödül</b><span data-en="TRT GİY">TRT GİY</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+        </ul>
+        <!-- YÖNETMENİN NOTU: Türkçesini iki etiket arasına, İngilizcesini data-en içine yaz. Boşken sitede görünmez. -->
+        <div class="not">
+          <h3 class="alt" data-en="Director&#x27;s note">Yönetmenin notu</h3>
+          <p data-en=""></p>
+        </div>
+      </div>
+      <aside>
+        <h3 class="alt" data-en="Credits">Künye</h3>
+        <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
+        <dl class="kunye">
+          <div><dt data-en="Type">Tür</dt><dd data-en="Radio play">Radyo tiyatrosu</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd></dd></div>
+          <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
+          <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
+          <div><dt data-en="Sound">Ses</dt><dd></dd></div>
+          <div><dt data-en="Camera">Kamera</dt><dd></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <!-- GÖRSELLER: yeni kare eklemek için bir <figure> satırını kopyalayıp dosya adını değiştir. -->
+    <div class="kareler">
+      <figure><img src="images/alfa-kotuluk-22.png" width="430" height="632" loading="lazy" alt="NEWO Alfa Kötülük afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+    </div>
+  </div>
+</dialog>
+
+<!-- ========== PROJE: ÖD ========== -->
 <dialog class="proje" id="proje-od" aria-label="ÖD">
   <form method="dialog"><button data-en="Close">Kapat</button></form>
   <div class="ic">
-  <a class="oynatici" href="https://drive.google.com/file/d/1dwONJVElNNEQAlZmCQgyB2z1TgfFk35X/view" target="_blank" rel="noopener">
-    <img src="images/od-still.jpg" alt="ÖD filminden kare: gece, dükkân önünde telefonla konuşan bir adam">
-    <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
-  </a>
-
-  <div class="detay">
-    <div>
-      <h2 class="baslik">ÖD</h2>
-      <p class="ozet" data-en="A short film about a man trapped in time, exploring the breakdown of communication in modern relationships.">Zamana hapsolmuş bir adam üzerinden, modern ilişkilerdeki iletişim kopukluğunu işleyen bir kısa metraj.</p>
-
-      <h2 class="alt" data-en="Selections">Seçkiler</h2>
-      <p><b style="font-weight: 600" data-en="Finalist">Finalist</b><br><span data-en="3rd International Human, Culture and Society Short Film Competition">3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması</span></p>
-      <p><b style="font-weight: 600" data-en="Official Selection">Resmi seçki</b><br><span data-en="International Inter University Short Film Festival">International Inter University Short Film Festival</span></p>
-
-      <!-- YÖNETMENİN NOTU: metni yaz, sonra bu satırı ve bölümün sonundaki kapanış işaretini sil.
-      <h2 class="alt" data-en="Director's note">Yönetmenin notu</h2>
-      <p data-en="İNGİLİZCE NOT">TÜRKÇE NOT</p>
-      -->
+    <a class="oynatici" href="https://drive.google.com/file/d/1dwONJVElNNEQAlZmCQgyB2z1TgfFk35X/view" target="_blank" rel="noopener">
+      <img src="images/od-still.jpg" loading="lazy" alt="ÖD filminden kare">
+      <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
+    </a>
+    <div class="detay">
+      <div>
+        <h2 class="baslik">ÖD</h2>
+        <p class="ozet" data-en="A short film about a man trapped in time, exploring the breakdown of communication in modern relationships.">Zamana hapsolmuş bir adam üzerinden, modern ilişkilerdeki iletişim kopukluğunu işleyen bir kısa metraj.</p>
+        <h3 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h3>
+        <ul class="oduller">
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="Finalist">Finalist</b><span data-en="3rd International Human, Culture and Society Short Film Competition">3. Uluslararası İnsan, Kültür ve Toplum Kısa Film Yarışması</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="Official Selection">Resmi Seçki</b><span data-en="International Inter University Short Film Festival">International Inter University Short Film Festival</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+        </ul>
+        <!-- YÖNETMENİN NOTU: Türkçesini iki etiket arasına, İngilizcesini data-en içine yaz. Boşken sitede görünmez. -->
+        <div class="not">
+          <h3 class="alt" data-en="Director&#x27;s note">Yönetmenin notu</h3>
+          <p data-en=""></p>
+        </div>
+      </div>
+      <aside>
+        <h3 class="alt" data-en="Credits">Künye</h3>
+        <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
+        <dl class="kunye">
+          <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
+          <div><dt data-en="Type">Tür</dt><dd data-en="Fiction">Kurmaca</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd>2026</dd></div>
+          <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
+          <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
+          <div><dt data-en="Sound">Ses</dt><dd></dd></div>
+          <div><dt data-en="Camera">Kamera</dt><dd></dd></div>
+        </dl>
+      </aside>
     </div>
-    <aside>
-      <h2 class="alt" data-en="Credits">Künye</h2>
-      <dl class="kunye">
-        <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
-        <div><dt data-en="Year">Yıl</dt><dd>2026</dd></div>
-        <div><dt data-en="Type">Tür</dt><dd data-en="Short film">Kısa film</dd></div>
-        <!-- KÜNYE: bilgileri doldur, sonra bu satırı ve en alttaki kapanış işaretini sil.
-        <div><dt data-en="Runtime">Süre</dt><dd>00:00</dd></div>
-        <div><dt data-en="Cinematography">Görüntü</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Editing">Kurgu</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Sound">Ses</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Camera">Kamera</dt><dd>KAMERA, LENS</dd></div>
-        -->
-      </dl>
-    </aside>
-  </div>
-
-  <h2 style="margin-top: 72px" data-en="Poster and stills">Afiş ve kareler</h2>
-  <div class="kareler">
-    <figure><img src="images/od-poster.jpg" width="900" height="1273" loading="lazy" alt="ÖD film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
-  </div>
+    <!-- GÖRSELLER: yeni kare eklemek için bir <figure> satırını kopyalayıp dosya adını değiştir. -->
+    <div class="kareler">
+      <figure><img src="images/od-poster.jpg" width="900" height="1273" loading="lazy" alt="ÖD film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+    </div>
   </div>
 </dialog>
 
-<!-- PROJE: The Second Bite -->
-<dialog class="proje" id="proje-the-second-bite" aria-label="The Second Bite">
+<!-- ========== PROJE: The Second Bite ========== -->
+<dialog class="proje" id="proje-second-bite" aria-label="The Second Bite">
   <form method="dialog"><button data-en="Close">Kapat</button></form>
   <div class="ic">
-  <a class="oynatici" href="https://youtu.be/9LdnLrn6IQU" target="_blank" rel="noopener" data-youtube="9LdnLrn6IQU" data-baslik="The Second Bite">
-    <img src="images/second-bite-laurel.jpg" alt="The Second Bite animasyonundan kare: kâğıt üzerinde kara kalem ağaç çizimi">
-    <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
-  </a>
-
-  <div class="detay">
-    <div>
-      <h2 class="baslik">The Second Bite</h2>
-      <p class="ozet" data-en="A stop-motion animation in which the smartphone becomes the forbidden fruit, criticizing social media&#x27;s beauty standards.">Akıllı telefonun yasak meyveye dönüştüğü, sosyal medyanın güzellik algısını eleştiren kara kalem stop-motion animasyon.</p>
-
-      <h2 class="alt" data-en="Selections">Seçkiler</h2>
-      <p><b style="font-weight: 600" data-en="Official Selection">Resmi seçki</b><br><span data-en="Balkan Film Food Festival">Balkan Film Food Festival</span></p>
-
-      <!-- YÖNETMENİN NOTU: metni yaz, sonra bu satırı ve bölümün sonundaki kapanış işaretini sil.
-      <h2 class="alt" data-en="Director's note">Yönetmenin notu</h2>
-      <p data-en="İNGİLİZCE NOT">TÜRKÇE NOT</p>
-      -->
+    <a class="oynatici" href="https://youtu.be/9LdnLrn6IQU" target="_blank" rel="noopener" data-youtube="9LdnLrn6IQU" data-baslik="The Second Bite">
+      <img src="images/second-bite-laurel.jpg" loading="lazy" alt="The Second Bite animasyonundan kare">
+      <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the film">Filmi izle</span></span>
+    </a>
+    <div class="detay">
+      <div>
+        <h2 class="baslik">The Second Bite</h2>
+        <p class="ozet" data-en="A stop-motion animation in which the smartphone becomes the forbidden fruit, criticizing social media&#x27;s beauty standards.">Akıllı telefonun yasak meyveye dönüştüğü, sosyal medyanın güzellik algısını eleştiren kara kalem stop-motion animasyon.</p>
+        <h3 class="alt" data-en="Awards and selections">Ödül ve seçkiler</h3>
+        <ul class="oduller">
+          <li><svg class="defne" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg><p><b data-en="Official Selection">Resmi Seçki</b><span data-en="Balkan Film Food Festival">Balkan Film Food Festival</span></p><svg class="defne sag" aria-hidden="true" viewBox="0 9 25 38" fill="currentColor"><g><path d="M22 43C11 40 5 31 7 19l1.6.3C7 30 12.5 38 22.4 41.500Z"/><ellipse cx="6.5" cy="16" rx="2.3" ry="5" transform="rotate(12 6.5 16)"/><ellipse cx="11.5" cy="20" rx="2.2" ry="4.8" transform="rotate(48 11.5 20)"/><ellipse cx="4.6" cy="26" rx="2.2" ry="4.8" transform="rotate(-22 4.6 26)"/><ellipse cx="13" cy="28" rx="2.2" ry="4.8" transform="rotate(35 13 28)"/><ellipse cx="7.5" cy="35" rx="2.2" ry="4.8" transform="rotate(-48 7.5 35)"/><ellipse cx="17.5" cy="34.5" rx="2.2" ry="4.6" transform="rotate(12 17.5 34.5)"/><ellipse cx="14.5" cy="42" rx="2.2" ry="4.6" transform="rotate(-72 14.5 42)"/></g></svg></li>
+        </ul>
+        <!-- YÖNETMENİN NOTU: Türkçesini iki etiket arasına, İngilizcesini data-en içine yaz. Boşken sitede görünmez. -->
+        <div class="not">
+          <h3 class="alt" data-en="Director&#x27;s note">Yönetmenin notu</h3>
+          <p data-en=""></p>
+        </div>
+      </div>
+      <aside>
+        <h3 class="alt" data-en="Credits">Künye</h3>
+        <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
+        <dl class="kunye">
+          <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
+          <div><dt data-en="Type">Tür</dt><dd data-en="Stop-motion animation">Stop-motion animasyon</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
+          <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
+          <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
+          <div><dt data-en="Sound">Ses</dt><dd></dd></div>
+          <div><dt data-en="Camera">Kamera</dt><dd></dd></div>
+        </dl>
+      </aside>
     </div>
-    <aside>
-      <h2 class="alt" data-en="Credits">Künye</h2>
-      <dl class="kunye">
-        <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
-        <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
-        <div><dt data-en="Type">Tür</dt><dd data-en="Stop-motion animation">Stop-motion animasyon</dd></div>
-        <!-- KÜNYE: bilgileri doldur, sonra bu satırı ve en alttaki kapanış işaretini sil.
-        <div><dt data-en="Runtime">Süre</dt><dd>00:00</dd></div>
-        <div><dt data-en="Cinematography">Görüntü</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Editing">Kurgu</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Sound">Ses</dt><dd>İSİM</dd></div>
-        <div><dt data-en="Camera">Kamera</dt><dd>KAMERA, LENS</dd></div>
-        -->
-      </dl>
-    </aside>
+    <!-- GÖRSELLER: yeni kare eklemek için bir <figure> satırını kopyalayıp dosya adını değiştir. -->
+    <div class="kareler">
+      <figure><img src="images/second-bite-bts.jpg" width="374" height="560" loading="lazy" alt="The Second Bite film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
+    </div>
   </div>
+</dialog>
 
-  <h2 style="margin-top: 72px" data-en="Poster and stills">Afiş ve kareler</h2>
-  <div class="kareler">
-    <figure><img src="images/second-bite-bts.jpg" width="374" height="560" loading="lazy" alt="The Second Bite film afişi"><figcaption data-en="Poster">Afiş</figcaption></figure>
-    <figure><img src="images/second-bite-poster.jpg" width="600" height="800" loading="lazy" alt="The Second Bite çekimi: tripodlar ve çizim masası"><figcaption data-en="Behind the scenes">Kamera arkası</figcaption></figure>
-  </div>
+<!-- ========== PROJE: G'ÖZYAŞI ========== -->
+<dialog class="proje" id="proje-gozyasi" aria-label="G&#x27;ÖZYAŞI">
+  <form method="dialog"><button data-en="Close">Kapat</button></form>
+  <div class="ic">
+    <a class="oynatici" href="https://youtu.be/Z3plawh_Ksc" target="_blank" rel="noopener" data-youtube="Z3plawh_Ksc" data-baslik="G&#x27;ÖZYAŞI">
+      <img src="images/gozyasi.png" loading="lazy" alt="G&#x27;ÖZYAŞI videosundan kare">
+      <span class="dugme dolu"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg><span data-en="Watch the video">Videoyu izle</span></span>
+    </a>
+    <div class="detay">
+      <div>
+        <h2 class="baslik">G'ÖZYAŞI</h2>
+        <p class="ozet" data-en="A playful look at the act of crying.">"Ağlamak" eylemine eğlenceli bir bakış açısı.</p>
+        <!-- YÖNETMENİN NOTU: Türkçesini iki etiket arasına, İngilizcesini data-en içine yaz. Boşken sitede görünmez. -->
+        <div class="not">
+          <h3 class="alt" data-en="Director&#x27;s note">Yönetmenin notu</h3>
+          <p data-en=""></p>
+        </div>
+      </div>
+      <aside>
+        <h3 class="alt" data-en="Credits">Künye</h3>
+        <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
+        <dl class="kunye">
+          <div><dt data-en="Type">Tür</dt><dd data-en="Independent project">Bağımsız proje</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd></dd></div>
+          <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
+          <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
+          <div><dt data-en="Sound">Ses</dt><dd></dd></div>
+          <div><dt data-en="Camera">Kamera</dt><dd></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <!-- GÖRSELLER: yeni kare eklemek için bir <figure> satırını kopyalayıp dosya adını değiştir. -->
+    <div class="kareler">
+    </div>
   </div>
 </dialog>
 
@@ -535,7 +679,13 @@ body:has(dialog[open]) { overflow: hidden; }
   document.querySelectorAll('[data-proje]').forEach(function (d) {
     var p = document.getElementById(d.dataset.proje);
     d.addEventListener('click', function () { p.showModal(); p.scrollTop = 0; });
+  });
+  document.querySelectorAll('.proje').forEach(function (p) {
     p.addEventListener('click', function (e) { if (e.target === p) p.close(); });
+  });
+  // Görsele tıklamak da aynı pencereyi açar
+  document.querySelectorAll('[data-gorsel]').forEach(function (g) {
+    g.addEventListener('click', function () { document.querySelector('[data-proje="' + g.dataset.gorsel + '"]').click(); });
   });
 
   // YouTube videosu tıklanınca pencerenin içinde açılır, pencere kapanınca durur
