@@ -199,10 +199,12 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* ===== Film şeridi ve zaman kodu =====
    Şeffaflığı için rgba'daki .35 ve fill-opacity'deki .09 değerini, hızı için script'teki sayıları değiştir. */
+main { position: relative; padding-bottom: clamp(72px, 9vw, 120px); }
+.iletisim { margin-top: 0; } /* şerit tam sarının başladığı yerde bitsin */
 .serit { display: none; }
 @media (min-width: 1280px) {
   .serit {
-    display: block; position: fixed; z-index: 5; top: 0; bottom: 0; width: 40px; pointer-events: none;
+    display: block; position: absolute; z-index: 5; top: 0; bottom: 0; width: 40px; pointer-events: none;
     background: rgba(8,8,7,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44'%3E%3Crect x='11' y='9' width='18' height='26' rx='4' fill='%23f2f1ee' fill-opacity='.09'/%3E%3C/svg%3E") 0 0 / 40px 44px repeat-y;
   }
   .serit.sol { left: 0; border-right: 1px solid rgba(242,241,238,.05); }
@@ -224,9 +226,7 @@ body:has(dialog[open]) { overflow: hidden; }
 </head>
 <body>
 
-<!-- Film şeridi ve zaman kodu (süs) -->
-<div class="serit sol" aria-hidden="true"></div>
-<div class="serit sag" aria-hidden="true"></div>
+<!-- Zaman kodu (süs) -->
 <div class="zaman" aria-hidden="true"><span id="zaman">00:00:00:00</span></div>
 
 <header class="kap ust" id="top">
@@ -240,6 +240,10 @@ body:has(dialog[open]) { overflow: hidden; }
 </header>
 
 <main>
+
+<!-- Film şeridi: üst menünün altından başlar, sarı bölümden önce biter -->
+<div class="serit sol" aria-hidden="true"></div>
+<div class="serit sag" aria-hidden="true"></div>
 
 <!-- GİRİŞ -->
 <section>
@@ -424,7 +428,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <dl class="kunye">
           <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
           <div><dt data-en="Type">Tür</dt><dd data-en="Fiction">Kurmaca</dd></div>
-          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd>0:42</dd></div>
           <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
           <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
           <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
@@ -467,8 +471,8 @@ body:has(dialog[open]) { overflow: hidden; }
         <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
         <dl class="kunye">
           <div><dt data-en="Type">Tür</dt><dd data-en="Social media content">Sosyal medya içeriği</dd></div>
-          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
-          <div><dt data-en="Year">Yıl</dt><dd></dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd>11:35</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
           <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
           <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
           <div><dt data-en="Sound">Ses</dt><dd></dd></div>
@@ -509,8 +513,8 @@ body:has(dialog[open]) { overflow: hidden; }
         <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
         <dl class="kunye">
           <div><dt data-en="Type">Tür</dt><dd data-en="Radio play">Radyo tiyatrosu</dd></div>
-          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
-          <div><dt data-en="Year">Yıl</dt><dd></dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd>8:57</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
           <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
           <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
           <div><dt data-en="Sound">Ses</dt><dd></dd></div>
@@ -554,7 +558,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <dl class="kunye">
           <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
           <div><dt data-en="Type">Tür</dt><dd data-en="Fiction">Kurmaca</dd></div>
-          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd>11:28</dd></div>
           <div><dt data-en="Year">Yıl</dt><dd>2026</dd></div>
           <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
           <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
@@ -598,7 +602,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <dl class="kunye">
           <div><dt data-en="Director">Yönetmen</dt><dd>Oktay Yıldırım</dd></div>
           <div><dt data-en="Type">Tür</dt><dd data-en="Stop-motion animation">Stop-motion animasyon</dd></div>
-          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd>3:29</dd></div>
           <div><dt data-en="Year">Yıl</dt><dd>2025</dd></div>
           <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
           <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
@@ -637,8 +641,8 @@ body:has(dialog[open]) { overflow: hidden; }
         <!-- KÜNYE: bilgiyi <dd> ile </dd> arasına yaz. Boş satırlar sitede görünmez. -->
         <dl class="kunye">
           <div><dt data-en="Type">Tür</dt><dd data-en="Independent project">Bağımsız proje</dd></div>
-          <div><dt data-en="Runtime">Süre</dt><dd data-en="To be added">Eklenecek</dd></div>
-          <div><dt data-en="Year">Yıl</dt><dd></dd></div>
+          <div><dt data-en="Runtime">Süre</dt><dd>3:28</dd></div>
+          <div><dt data-en="Year">Yıl</dt><dd>2024</dd></div>
           <div><dt data-en="Cinematography">Görüntü</dt><dd></dd></div>
           <div><dt data-en="Editing">Kurgu</dt><dd></dd></div>
           <div><dt data-en="Sound">Ses</dt><dd></dd></div>
@@ -688,7 +692,7 @@ body:has(dialog[open]) { overflow: hidden; }
       var y = Math.max(0, window.scrollY);
       var kare = Math.floor(y / 4), sn = Math.floor(kare / 24);
       yazi.textContent = '00:' + iki(Math.floor(sn / 60)) + ':' + iki(sn % 60) + ':' + iki(kare % 24);
-      if (!sabit) seritler.forEach(function (s) { s.style.backgroundPositionY = (-y * 0.45) + 'px'; });
+      if (!sabit) seritler.forEach(function (s) { s.style.backgroundPositionY = (y * 0.55) + 'px'; });
     }
     window.addEventListener('scroll', function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } }, { passive: true });
     ciz();
